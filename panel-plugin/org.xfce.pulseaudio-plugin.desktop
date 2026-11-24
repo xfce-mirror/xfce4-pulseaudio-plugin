@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=PulseAudio Plugin
+Comment=Volume keys for the Xfce panel PulseAudio plugin
+Icon=multimedia-volume-control
+Exec=true
+NoDisplay=true

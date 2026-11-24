@@ -23,6 +23,8 @@ plugin_sources = [
   'pulseaudio-plugin.h',
   'pulseaudio-volume.c',
   'pulseaudio-volume.h',
+  'xfce-shortcuts-portal.c',
+  'xfce-shortcuts-portal.h',
   'scalemenuitem.c',
   'scalemenuitem.h',
   xfce_revision_h,
@@ -82,4 +84,9 @@ i18n.merge_file(
   type: 'desktop',
   install: true,
   install_dir: get_option('prefix') / get_option('datadir') / plugin_install_subdir,
+)
+
+install_data(
+  'org.xfce.pulseaudio-plugin.desktop',
+  install_dir: get_option('prefix') / get_option('datadir') / 'applications',
 )
