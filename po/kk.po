@@ -25,7 +25,7 @@ msgstr "PulseAudio плагині"
 #: panel-plugin/pulseaudio.desktop.in.in:6
 #: panel-plugin/pulseaudio-plugin.c:274
 msgid "Adjust the audio volume of the PulseAudio sound system"
-msgstr "PulseAudio дыбыс жүйесінің аудио деңгейлерін басқару"
+msgstr "PulseAudio дыбыс жүйесінің дыбыс деңгейін реттеу"
 
 #: panel-plugin/pulseaudio-dialog.glade:51
 msgid "None"
@@ -49,14 +49,14 @@ msgstr "PulseAudio панель плагині"
 
 #: panel-plugin/pulseaudio-dialog.glade:151
 msgid "Enable keyboard _shortcuts for volume control"
-msgstr "Дыбыс деңгейін басқару үшін пернетақта жарлық_тарын іске қосу"
+msgstr "Дыбыс деңгейін басқаруға арналған пернелер _тіркесімдерін іске қосу"
 
 #: panel-plugin/pulseaudio-dialog.glade:155
 msgid ""
 "Enables volume control using multimedia keys. Make sure no other application"
 " that listens to these keys (e.g. xfce4-volumed) is running in the "
 "background."
-msgstr "Мультимедиа пернелер көмегімен дыбысты басқаруды іске қосады. Ол пернелерді тындайтын басқа қолданбалар (мысалы, xfce4-volumed) орындалып тұрмағанына көз жеткізіңіз."
+msgstr "Мультимедиа пернелерімен дыбыс деңгейін басқаруды іске қосады. Бұл пернелерді өңдейтін басқа қолданбалар (мысалы, xfce4-volumed) фонда жұмыс істеп тұрмағанын тексеріңіз."
 
 #: panel-plugin/pulseaudio-dialog.glade:168
 msgid "Play system _sound when volume changes"
@@ -65,7 +65,7 @@ msgstr "Дыбыс деңгейі өзгерген кезде жүйелік д�
 #: panel-plugin/pulseaudio-dialog.glade:172
 msgid ""
 "Enables audio feedback when using multimedia keys to change the volume."
-msgstr "Мультимедиялық пернелер арқылы дыбыс деңгейін өзгерту кезінде аудио кері байланысын іске қосады."
+msgstr "Мультимедиа пернелерімен дыбыс деңгейін өзгерткенде дыбыстық белгі беру."
 
 #: panel-plugin/pulseaudio-dialog.glade:185
 msgid "Always display the recording _indicator"
@@ -73,15 +73,15 @@ msgstr "Жазба _индикаторын әрқашан көрсету"
 
 #: panel-plugin/pulseaudio-dialog.glade:208
 msgid "Show volume _notifications:"
-msgstr "Дыбыс деңгейі ха_барламаларын көрсету:"
+msgstr "Дыбыс деңгейі туралы ха_барландыруларды көрсету:"
 
 #: panel-plugin/pulseaudio-dialog.glade:222
 msgid "Mute/unmute is notified in all modes except \"None\""
-msgstr "Дыбысты басу/іске қосу \"Ешнәрсе\" режимінен бөлек басқа режимдерде хабарланады"
+msgstr "Дыбысты сөндіру немесе іске қосу туралы хабарландыру «Жоқ» режимінен басқа барлық режимде көрсетіледі"
 
 #: panel-plugin/pulseaudio-dialog.glade:248
 msgid "Step size used when adjusting volume with mouse wheel or hotkeys."
-msgstr "Дыбыс деңгейін тышқан дөңгелегі немесе ыстық пернелермен келтіру кезінде қолданылатын қадамы."
+msgstr "Тышқан дөңгелегімен немесе пернелер тіркесімдерімен дыбыс деңгейін өзгерту қадамы."
 
 #: panel-plugin/pulseaudio-dialog.glade:254
 msgid "_Volume step:"
@@ -93,7 +93,7 @@ msgstr "М_аксималды дыбыс деңгейі:"
 
 #: panel-plugin/pulseaudio-dialog.glade:345
 msgid "Behaviour"
-msgstr "Мінез-құлығы"
+msgstr "Жұмыс тәртібі"
 
 #: panel-plugin/pulseaudio-dialog.glade:380
 msgid "Audio _Mixer"
@@ -103,11 +103,11 @@ msgstr "Аудио _миксері"
 msgid ""
 "Audio mixer command that can be executed from the context menu, e.g. "
 "\"pavucontrol\", \"unity-control-center sound\"."
-msgstr "Контекст мәзірінен жөнелтуге болатын аудио миксерді жөнелту командасы, мыс. \"pavucontrol\", \"unity-control-center sound\"."
+msgstr "Контекстік мәзірден іске қосылатын аудио миксер командасы, мысалы, «pavucontrol» немесе «unity-control-center sound»."
 
 #: panel-plugin/pulseaudio-dialog.glade:405
 msgid "_Run Audio Mixer..."
-msgstr "Аудио миксерін жө_нелту..."
+msgstr "Аудио миксерін і_ске қосу..."
 
 #: panel-plugin/pulseaudio-dialog.glade:427
 msgid "Sound Settings"
@@ -119,7 +119,7 @@ msgstr "Жалпы"
 
 #: panel-plugin/pulseaudio-dialog.glade:478
 msgid "Control Playback of Media Players"
-msgstr "Медиа плеерлер ойнатуын басқару"
+msgstr "Медиа плеерлердегі ойнатуды басқару"
 
 #: panel-plugin/pulseaudio-dialog.glade:521
 msgid "Enable multimedia keys for playback control"
@@ -127,7 +127,7 @@ msgstr "Ойнатуды басқару үшін мультимедиа перн
 
 #: panel-plugin/pulseaudio-dialog.glade:536
 msgid "Send multimedia keys to all players"
-msgstr "Мультимедия пернелерін барлық плеерлерге жіберу"
+msgstr "Мультимедиа пернелерін барлық плеерге жіберу"
 
 #: panel-plugin/pulseaudio-dialog.glade:551
 msgid "Enable experimental window focus support"
@@ -147,7 +147,7 @@ msgstr "Еленбейтін"
 
 #: panel-plugin/pulseaudio-dialog.glade:672
 msgid "Clear Known Items"
-msgstr "Белгілі нәрселерді тазарту"
+msgstr "Белгілі элементтерді тазарту"
 
 #: panel-plugin/pulseaudio-dialog.glade:694
 msgid "Please restart the players to make them visible again."
@@ -167,7 +167,7 @@ msgid ""
 "<big><b>Failed to execute command \"%s\".</b></big>\n"
 "\n"
 "%s"
-msgstr "<big><b>\"%s\" командасын жөнелту қатесі.</b></big>\n\n%s"
+msgstr "<big><b>«%s» командасын орындау сәтсіз аяқталды.</b></big>\n\n%s"
 
 #: panel-plugin/pulseaudio-dialog.c:139 panel-plugin/pulseaudio-menu.c:274
 msgid "Error"
@@ -175,21 +175,21 @@ msgstr "Қате"
 
 #: panel-plugin/pulseaudio-button.c:348 panel-plugin/pulseaudio-notify.c:184
 msgid "Not connected to the PulseAudio server"
-msgstr "PulseAudio серверіне байланыспаған"
+msgstr "PulseAudio серверіне қосылмаған"
 
 #: panel-plugin/pulseaudio-button.c:366
 #, c-format
 msgid ""
 "<b>Volume %d%% (muted)</b>\n"
 "<small>%s</small>"
-msgstr "<b>Дыбыс %d%% (басылған)</b>\n<small>%s</small>"
+msgstr "<b>Дыбыс деңгейі %d%% (сөндірулі)</b>\n<small>%s</small>"
 
 #: panel-plugin/pulseaudio-button.c:368
 #, c-format
 msgid ""
 "<b>Volume %d%%</b>\n"
 "<small>%s</small>"
-msgstr "<b>Дыбыс %d%%</b>\n<small>%s</small>"
+msgstr "<b>Дыбыс деңгейі %d%%</b>\n<small>%s</small>"
 
 #: panel-plugin/pulseaudio-menu.c:479
 msgid "Port"
@@ -215,7 +215,7 @@ msgstr "_Аудио миксері..."
 #: panel-plugin/pulseaudio-notify.c:186
 #, c-format
 msgid "Volume %d%c (muted)"
-msgstr "Дыбыс деңгейі %d%c (басылған)"
+msgstr "Дыбыс деңгейі %d%c (сөндірулі)"
 
 #: panel-plugin/pulseaudio-notify.c:188
 #, c-format
@@ -225,4 +225,4 @@ msgstr "Дыбыс деңгейі %d%c"
 #: panel-plugin/mprismenuitem.c:378 panel-plugin/mprismenuitem.c:451
 #: panel-plugin/mprismenuitem.c:806
 msgid "Not currently playing"
-msgstr "Ағымдағы уақытта ойнатып тұрған жоқ"
+msgstr "Қазір ештеңе ойнатылып жатқан жоқ"
