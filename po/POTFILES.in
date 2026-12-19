@@ -1,4 +1,5 @@
 panel-plugin/pulseaudio.desktop.in.in
+panel-plugin/org.xfce.pulseaudio-plugin.desktop.in
 panel-plugin/pulseaudio-dialog.glade
 panel-plugin/pulseaudio-plugin.c
 panel-plugin/pulseaudio-config.c

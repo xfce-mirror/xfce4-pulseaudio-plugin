@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=PulseAudio Plugin
+Comment=Volume and media keys of the PulseAudio panel plugin
+Icon=xfce4-pulseaudio-plugin
+Exec=xfce4-panel
+NoDisplay=true

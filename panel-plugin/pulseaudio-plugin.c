@@ -51,6 +51,21 @@
 #define ENABLE_KEYBINDER 1
 #include <keybinder.h>
 #include <gdk/gdkx.h>
+#endif
+
+#if defined (HAVE_SHORTCUTS_PORTAL) && defined (GDK_WINDOWING_WAYLAND)
+#define ENABLE_SHORTCUTS_PORTAL 1
+#include <gdk/gdkwayland.h>
+
+#define PULSEAUDIO_PLUGIN_PORTAL_APP_ID "org.xfce.pulseaudio-plugin"
+
+/* only one plugin instance per process registers the keys, otherwise each
+ * key press would be handled once per instance */
+static gboolean pulseaudio_plugin_portal_in_use = FALSE;
+#endif
+
+#if defined (ENABLE_KEYBINDER) || defined (ENABLE_SHORTCUTS_PORTAL)
+#define ENABLE_MEDIA_KEYS 1
 
 #define PULSEAUDIO_PLUGIN_RAISE_VOLUME_KEY  "XF86AudioRaiseVolume"
 #define PULSEAUDIO_PLUGIN_LOWER_VOLUME_KEY  "XF86AudioLowerVolume"
@@ -79,11 +94,13 @@ static void             pulseaudio_plugin_orientation_changed              (Xfce
                                                                             GtkOrientation         orientation);
 static void             pulseaudio_plugin_set_orientation                  (PulseaudioPlugin      *pulseaudio_plugin);
 static void             pulseaudio_plugin_toggle_small                     (PulseaudioPlugin      *pulseaudio_plugin);
+#ifdef ENABLE_MEDIA_KEYS
 #ifdef ENABLE_KEYBINDER
 static void             pulseaudio_plugin_bind_keys_cb                     (PulseaudioPlugin      *pulseaudio_plugin,
                                                                             PulseaudioConfig      *pulseaudio_config);
 static gboolean         pulseaudio_plugin_bind_keys                        (PulseaudioPlugin      *pulseaudio_plugin);
 static void             pulseaudio_plugin_unbind_keys                      (PulseaudioPlugin      *pulseaudio_plugin);
+#endif
 static void             pulseaudio_plugin_volume_key_pressed               (const char            *keystring,
                                                                             void                  *user_data);
 static void             pulseaudio_plugin_mute_pressed                     (const char            *keystring,
@@ -91,10 +108,12 @@ static void             pulseaudio_plugin_mute_pressed                     (cons
 static void             pulseaudio_plugin_mic_mute_pressed                 (const char            *keystring,
                                                                             void                  *user_data);
 
+#ifdef ENABLE_KEYBINDER
 static void             pulseaudio_plugin_bind_multimedia_keys_cb          (PulseaudioPlugin      *pulseaudio_plugin,
                                                                             PulseaudioConfig      *pulseaudio_config);
 static gboolean         pulseaudio_plugin_bind_multimedia_keys             (PulseaudioPlugin      *pulseaudio_plugin);
 static void             pulseaudio_plugin_unbind_multimedia_keys           (PulseaudioPlugin      *pulseaudio_plugin);
+#endif
 static void             pulseaudio_plugin_play_key_pressed                 (const char            *keystring,
                                                                             void                  *user_data);
 static void             pulseaudio_plugin_stop_key_pressed                 (const char            *keystring,
@@ -126,6 +145,10 @@ struct _PulseaudioPlugin
 
   /* mpris */
   PulseaudioMpris     *mpris;
+
+#ifdef ENABLE_SHORTCUTS_PORTAL
+  XfceShortcutsPortal *portal;
+#endif
 
 #ifdef HAVE_LIBCANBERRA
   ca_context          *canberra;
@@ -192,6 +215,13 @@ pulseaudio_plugin_free_data (XfcePanelPlugin *plugin)
   /* release keybindings */
   pulseaudio_plugin_unbind_keys (pulseaudio_plugin);
   pulseaudio_plugin_unbind_multimedia_keys (pulseaudio_plugin);
+#endif
+#ifdef ENABLE_SHORTCUTS_PORTAL
+  if (pulseaudio_plugin->portal != NULL)
+    {
+      g_clear_object (&pulseaudio_plugin->portal);
+      pulseaudio_plugin_portal_in_use = FALSE;
+    }
 #endif
 #ifdef HAVE_MPRIS2
   if (pulseaudio_plugin->mpris)
@@ -368,6 +398,7 @@ pulseaudio_plugin_toggle_small (PulseaudioPlugin *pulseaudio_plugin)
 
 
 
+#ifdef ENABLE_MEDIA_KEYS
 #ifdef ENABLE_KEYBINDER
 static void
 pulseaudio_plugin_bind_keys_cb (PulseaudioPlugin      *pulseaudio_plugin,
@@ -414,6 +445,7 @@ pulseaudio_plugin_unbind_keys (PulseaudioPlugin      *pulseaudio_plugin)
   keybinder_unbind (PULSEAUDIO_PLUGIN_MUTE_KEY, pulseaudio_plugin_mute_pressed);
   keybinder_unbind (PULSEAUDIO_PLUGIN_MIC_MUTE_KEY, pulseaudio_plugin_mic_mute_pressed);
 }
+#endif
 
 static void
 pulseaudio_plugin_volume_key_pressed (const char            *keystring,
@@ -474,6 +506,7 @@ pulseaudio_plugin_mic_mute_pressed (const char            *keystring,
 
 
 
+#ifdef ENABLE_KEYBINDER
 static void
 pulseaudio_plugin_bind_multimedia_keys_cb (PulseaudioPlugin      *pulseaudio_plugin,
                                            PulseaudioConfig      *pulseaudio_config)
@@ -519,6 +552,7 @@ pulseaudio_plugin_unbind_multimedia_keys (PulseaudioPlugin      *pulseaudio_plug
   keybinder_unbind (PULSEAUDIO_PLUGIN_PREV_KEY, pulseaudio_plugin_prev_key_pressed);
   keybinder_unbind (PULSEAUDIO_PLUGIN_NEXT_KEY, pulseaudio_plugin_next_key_pressed);
 }
+#endif
 
 
 
@@ -575,6 +609,67 @@ pulseaudio_plugin_next_key_pressed (const char            *keystring,
 
 
 
+#ifdef ENABLE_SHORTCUTS_PORTAL
+static const struct
+{
+  const gchar *key;
+  void (*pressed) (const char *keystring, void *user_data);
+  gboolean multimedia;
+} pulseaudio_plugin_portal_keys[] = {
+  { PULSEAUDIO_PLUGIN_RAISE_VOLUME_KEY, pulseaudio_plugin_volume_key_pressed, FALSE },
+  { PULSEAUDIO_PLUGIN_LOWER_VOLUME_KEY, pulseaudio_plugin_volume_key_pressed, FALSE },
+  { PULSEAUDIO_PLUGIN_MUTE_KEY, pulseaudio_plugin_mute_pressed, FALSE },
+  { PULSEAUDIO_PLUGIN_MIC_MUTE_KEY, pulseaudio_plugin_mic_mute_pressed, FALSE },
+  { PULSEAUDIO_PLUGIN_PLAY_KEY, pulseaudio_plugin_play_key_pressed, TRUE },
+  { PULSEAUDIO_PLUGIN_STOP_KEY, pulseaudio_plugin_stop_key_pressed, TRUE },
+  { PULSEAUDIO_PLUGIN_PREV_KEY, pulseaudio_plugin_prev_key_pressed, TRUE },
+  { PULSEAUDIO_PLUGIN_NEXT_KEY, pulseaudio_plugin_next_key_pressed, TRUE },
+};
+
+
+
+static void
+pulseaudio_plugin_portal_activated (XfceShortcutsPortal   *portal,
+                                    const gchar           *id,
+                                    PulseaudioPlugin      *pulseaudio_plugin)
+{
+  for (guint i = 0; i < G_N_ELEMENTS (pulseaudio_plugin_portal_keys); i++)
+    if (g_strcmp0 (pulseaudio_plugin_portal_keys[i].key, id) == 0)
+      pulseaudio_plugin_portal_keys[i].pressed (id, pulseaudio_plugin);
+}
+
+
+
+static void
+pulseaudio_plugin_portal_error (XfceShortcutsPortal   *portal,
+                                const GError          *error,
+                                PulseaudioPlugin      *pulseaudio_plugin)
+{
+  g_warning ("Volume and media keys are not available: %s", error->message);
+}
+
+
+
+static void
+pulseaudio_plugin_portal_update_keys (PulseaudioPlugin *pulseaudio_plugin)
+{
+  gboolean     volume_keys = pulseaudio_config_get_enable_keyboard_shortcuts (pulseaudio_plugin->config);
+  gboolean     multimedia_keys = pulseaudio_config_get_enable_multimedia_keys (pulseaudio_plugin->config);
+  const gchar *keys[G_N_ELEMENTS (pulseaudio_plugin_portal_keys) + 1];
+  guint        n_keys = 0;
+
+  for (guint i = 0; i < G_N_ELEMENTS (pulseaudio_plugin_portal_keys); i++)
+    if (pulseaudio_plugin_portal_keys[i].multimedia ? multimedia_keys : volume_keys)
+      keys[n_keys++] = pulseaudio_plugin_portal_keys[i].key;
+  keys[n_keys] = NULL;
+
+  /* each key is both the shortcut ID and its preferred trigger */
+  xfce_shortcuts_portal_set_shortcuts (pulseaudio_plugin->portal, keys, keys);
+}
+#endif
+
+
+
 #ifdef HAVE_LIBCANBERRA
 void
 pulseaudio_plugin_play_sound (PulseaudioPlugin      *pulseaudio_plugin,
@@ -625,6 +720,20 @@ pulseaudio_plugin_construct (XfcePanelPlugin *plugin)
                                G_CALLBACK (pulseaudio_plugin_bind_multimedia_keys_cb), pulseaudio_plugin, G_CONNECT_SWAPPED);
       pulseaudio_plugin_bind_keys_cb (pulseaudio_plugin, NULL);
       pulseaudio_plugin_bind_multimedia_keys_cb (pulseaudio_plugin, NULL);
+    }
+#endif
+#ifdef ENABLE_SHORTCUTS_PORTAL
+  if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()) && !pulseaudio_plugin_portal_in_use)
+    {
+      pulseaudio_plugin_portal_in_use = TRUE;
+      pulseaudio_plugin->portal = xfce_shortcuts_portal_new (PULSEAUDIO_PLUGIN_PORTAL_APP_ID);
+      g_signal_connect (pulseaudio_plugin->portal, "activated", G_CALLBACK (pulseaudio_plugin_portal_activated), pulseaudio_plugin);
+      g_signal_connect (pulseaudio_plugin->portal, "error", G_CALLBACK (pulseaudio_plugin_portal_error), pulseaudio_plugin);
+      g_signal_connect_object (G_OBJECT (pulseaudio_plugin->config), "notify::enable-keyboard-shortcuts",
+                               G_CALLBACK (pulseaudio_plugin_portal_update_keys), pulseaudio_plugin, G_CONNECT_SWAPPED);
+      g_signal_connect_object (G_OBJECT (pulseaudio_plugin->config), "notify::enable-multimedia-keys",
+                               G_CALLBACK (pulseaudio_plugin_portal_update_keys), pulseaudio_plugin, G_CONNECT_SWAPPED);
+      pulseaudio_plugin_portal_update_keys (pulseaudio_plugin);
     }
 #endif
 

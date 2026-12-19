@@ -52,6 +52,10 @@ feature_cflags = []
 if keybinder.found()
   feature_cflags += '-DHAVE_KEYBINDER=1'
 endif
+have_shortcuts_portal = libxfce4ui.version().version_compare('>= 4.21.11')
+if have_shortcuts_portal
+  feature_cflags += '-DHAVE_SHORTCUTS_PORTAL=1'
+endif
 if libnotify.found()
   feature_cflags += '-DHAVE_LIBNOTIFY=1'
 endif

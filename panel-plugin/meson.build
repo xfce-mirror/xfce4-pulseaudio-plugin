@@ -83,3 +83,15 @@ i18n.merge_file(
   install: true,
   install_dir: get_option('prefix') / get_option('datadir') / plugin_install_subdir,
 )
+
+if have_shortcuts_portal
+  # the global shortcuts portal needs an installed desktop file to identify the plugin
+  i18n.merge_file(
+    input: 'org.xfce.pulseaudio-plugin.desktop.in',
+    output: 'org.xfce.pulseaudio-plugin.desktop',
+    po_dir: '..' / 'po',
+    type: 'desktop',
+    install: true,
+    install_dir: get_option('prefix') / get_option('datadir') / 'applications',
+  )
+endif
