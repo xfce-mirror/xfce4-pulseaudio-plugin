@@ -433,7 +433,7 @@ pulseaudio_dialog_help_button_clicked (PulseaudioDialog *dialog,
   g_return_if_fail (GTK_IS_BUTTON (button));
   g_return_if_fail (GTK_IS_WINDOW (dialog->dialog));
 
-  xfce_dialog_show_help (GTK_WINDOW (dialog->dialog), "pulseaudio-plugin", "start", NULL);
+  xfce_dialog_show_help (GTK_WINDOW (dialog->dialog), "xfce4-pulseaudio-plugin", "start", NULL);
 }
 
 
