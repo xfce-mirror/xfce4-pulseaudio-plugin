@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xfce Panel Plugins\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2025-07-18 11:07+0200\n"
+"POT-Creation-Date: 2026-12-19 12:59+0100\n"
 "PO-Revision-Date: 2015-10-05 20:18+0000\n"
 "Last-Translator: Remus-Gabriel Chelu <remusgabriel.chelu@disroot.org>, 2024-2025\n"
 "Language-Team: Romanian (http://app.transifex.com/xfce/xfce-panel-plugins/language/ro/)\n"
@@ -19,13 +19,18 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
 
 #: panel-plugin/pulseaudio.desktop.in.in:5
+#: panel-plugin/org.xfce.pulseaudio-plugin.desktop.in:4
 msgid "PulseAudio Plugin"
 msgstr "Modul PulseAudio"
 
 #: panel-plugin/pulseaudio.desktop.in.in:6
-#: panel-plugin/pulseaudio-plugin.c:274
+#: panel-plugin/pulseaudio-plugin.c:303
 msgid "Adjust the audio volume of the PulseAudio sound system"
 msgstr "Ajustează volumul audio al sistemului de sunet PulseAudio"
+
+#: panel-plugin/org.xfce.pulseaudio-plugin.desktop.in:5
+msgid "Volume and media keys of the PulseAudio panel plugin"
+msgstr "Tastele de volum și de control media ale modulului PulseAudio pentru panou"
 
 #: panel-plugin/pulseaudio-dialog.glade:51
 msgid "None"
@@ -161,7 +166,7 @@ msgstr "Reproducătoare media cunoscte"
 msgid "Media Players"
 msgstr "Reproducătoare media"
 
-#: panel-plugin/pulseaudio-dialog.c:136 panel-plugin/pulseaudio-menu.c:271
+#: panel-plugin/pulseaudio-dialog.c:130 panel-plugin/pulseaudio-menu.c:266
 #, c-format
 msgid ""
 "<big><b>Failed to execute command \"%s\".</b></big>\n"
@@ -169,60 +174,60 @@ msgid ""
 "%s"
 msgstr "<big><b>Execuția comenzii «%s» a eșuat.</b></big>\n\n%s"
 
-#: panel-plugin/pulseaudio-dialog.c:139 panel-plugin/pulseaudio-menu.c:274
+#: panel-plugin/pulseaudio-dialog.c:133 panel-plugin/pulseaudio-menu.c:269
 msgid "Error"
 msgstr "Eroare"
 
-#: panel-plugin/pulseaudio-button.c:348 panel-plugin/pulseaudio-notify.c:184
+#: panel-plugin/pulseaudio-button.c:333 panel-plugin/pulseaudio-notify.c:176
 msgid "Not connected to the PulseAudio server"
 msgstr "Nu este conectat la serverul PulseAudio"
 
-#: panel-plugin/pulseaudio-button.c:366
+#: panel-plugin/pulseaudio-button.c:351
 #, c-format
 msgid ""
 "<b>Volume %d%% (muted)</b>\n"
 "<small>%s</small>"
 msgstr "<b>Volume %d%% (sunet dezactivat)</b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-button.c:368
+#: panel-plugin/pulseaudio-button.c:353
 #, c-format
 msgid ""
 "<b>Volume %d%%</b>\n"
 "<small>%s</small>"
 msgstr "<b>Volum %d%%</b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-menu.c:479
+#: panel-plugin/pulseaudio-menu.c:474
 msgid "Port"
 msgstr "Port"
 
-#: panel-plugin/pulseaudio-menu.c:580
+#: panel-plugin/pulseaudio-menu.c:574
 msgid "Output"
 msgstr "Ieșire"
 
-#: panel-plugin/pulseaudio-menu.c:624
+#: panel-plugin/pulseaudio-menu.c:618
 msgid "Input"
 msgstr "Intrare"
 
-#: panel-plugin/pulseaudio-menu.c:726
+#: panel-plugin/pulseaudio-menu.c:720
 msgid "Choose Playlist"
 msgstr "Alegeți lista de redare"
 
 #. Audio mixers
-#: panel-plugin/pulseaudio-menu.c:761
+#: panel-plugin/pulseaudio-menu.c:755
 msgid "_Audio mixer..."
 msgstr "Mixer _audio..."
 
-#: panel-plugin/pulseaudio-notify.c:186
+#: panel-plugin/pulseaudio-notify.c:179
 #, c-format
 msgid "Volume %d%c (muted)"
 msgstr "Volum %d%c (sunet dezactivat)"
 
-#: panel-plugin/pulseaudio-notify.c:188
+#: panel-plugin/pulseaudio-notify.c:181
 #, c-format
 msgid "Volume %d%c"
 msgstr "Volum %d%c"
 
-#: panel-plugin/mprismenuitem.c:378 panel-plugin/mprismenuitem.c:451
-#: panel-plugin/mprismenuitem.c:806
+#: panel-plugin/mprismenuitem.c:381 panel-plugin/mprismenuitem.c:454
+#: panel-plugin/mprismenuitem.c:809
 msgid "Not currently playing"
 msgstr "Nu se redă în acest moment"
