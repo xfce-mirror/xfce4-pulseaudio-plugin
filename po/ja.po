@@ -5,14 +5,14 @@
 # Translators:
 # Nobuhiro Iwamatsu <iwamatsu@nigauri.org>, 2016
 # Nobuhiro Iwamatsu <iwamatsu@nigauri.org>, 2016,2018,2022-2023
-# UTUMI Hirosi <utuhiro78@yahoo.co.jp>, 2020,2023,2025
+# UTUMI Hirosi <utuhiro78@yahoo.co.jp>, 2020,2023,2025-2026
 msgid ""
 msgstr ""
 "Project-Id-Version: Xfce Panel Plugins\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2025-07-18 11:07+0200\n"
+"POT-Creation-Date: 2026-12-19 12:59+0100\n"
 "PO-Revision-Date: 2015-10-05 20:18+0000\n"
-"Last-Translator: UTUMI Hirosi <utuhiro78@yahoo.co.jp>, 2020,2023,2025\n"
+"Last-Translator: UTUMI Hirosi <utuhiro78@yahoo.co.jp>, 2020,2023,2025-2026\n"
 "Language-Team: Japanese (http://app.transifex.com/xfce/xfce-panel-plugins/language/ja/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -21,13 +21,18 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: panel-plugin/pulseaudio.desktop.in.in:5
+#: panel-plugin/org.xfce.pulseaudio-plugin.desktop.in:4
 msgid "PulseAudio Plugin"
 msgstr "PulseAudio プラグイン"
 
 #: panel-plugin/pulseaudio.desktop.in.in:6
-#: panel-plugin/pulseaudio-plugin.c:274
+#: panel-plugin/pulseaudio-plugin.c:303
 msgid "Adjust the audio volume of the PulseAudio sound system"
 msgstr "PulseAudio サウンドシステムの音量を調整します"
+
+#: panel-plugin/org.xfce.pulseaudio-plugin.desktop.in:5
+msgid "Volume and media keys of the PulseAudio panel plugin"
+msgstr "PulseAudio パネルプラグインの音量およびメディアキー"
 
 #: panel-plugin/pulseaudio-dialog.glade:51
 msgid "None"
@@ -163,7 +168,7 @@ msgstr "既知のメディアプレーヤー"
 msgid "Media Players"
 msgstr "メディアプレーヤー"
 
-#: panel-plugin/pulseaudio-dialog.c:136 panel-plugin/pulseaudio-menu.c:271
+#: panel-plugin/pulseaudio-dialog.c:130 panel-plugin/pulseaudio-menu.c:266
 #, c-format
 msgid ""
 "<big><b>Failed to execute command \"%s\".</b></big>\n"
@@ -171,60 +176,60 @@ msgid ""
 "%s"
 msgstr "<big><b>コマンド \"%s\" の実行に失敗しました。</b></big>\n\n%s"
 
-#: panel-plugin/pulseaudio-dialog.c:139 panel-plugin/pulseaudio-menu.c:274
+#: panel-plugin/pulseaudio-dialog.c:133 panel-plugin/pulseaudio-menu.c:269
 msgid "Error"
 msgstr "エラー"
 
-#: panel-plugin/pulseaudio-button.c:348 panel-plugin/pulseaudio-notify.c:184
+#: panel-plugin/pulseaudio-button.c:333 panel-plugin/pulseaudio-notify.c:176
 msgid "Not connected to the PulseAudio server"
 msgstr "PulseAudio サーバーに接続されていません"
 
-#: panel-plugin/pulseaudio-button.c:366
+#: panel-plugin/pulseaudio-button.c:351
 #, c-format
 msgid ""
 "<b>Volume %d%% (muted)</b>\n"
 "<small>%s</small>"
 msgstr "<b>音量 %d%% (ミュート)</b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-button.c:368
+#: panel-plugin/pulseaudio-button.c:353
 #, c-format
 msgid ""
 "<b>Volume %d%%</b>\n"
 "<small>%s</small>"
 msgstr "<b>音量 %d%%</b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-menu.c:479
+#: panel-plugin/pulseaudio-menu.c:474
 msgid "Port"
 msgstr "ポート"
 
-#: panel-plugin/pulseaudio-menu.c:580
+#: panel-plugin/pulseaudio-menu.c:574
 msgid "Output"
 msgstr "出力"
 
-#: panel-plugin/pulseaudio-menu.c:624
+#: panel-plugin/pulseaudio-menu.c:618
 msgid "Input"
 msgstr "入力"
 
-#: panel-plugin/pulseaudio-menu.c:726
+#: panel-plugin/pulseaudio-menu.c:720
 msgid "Choose Playlist"
 msgstr "プレイリストの選択"
 
 #. Audio mixers
-#: panel-plugin/pulseaudio-menu.c:761
+#: panel-plugin/pulseaudio-menu.c:755
 msgid "_Audio mixer..."
 msgstr "オーディオミキサー…(_A)"
 
-#: panel-plugin/pulseaudio-notify.c:186
+#: panel-plugin/pulseaudio-notify.c:179
 #, c-format
 msgid "Volume %d%c (muted)"
 msgstr "音量 %d%c (ミュート)"
 
-#: panel-plugin/pulseaudio-notify.c:188
+#: panel-plugin/pulseaudio-notify.c:181
 #, c-format
 msgid "Volume %d%c"
 msgstr "音量 %d%c"
 
-#: panel-plugin/mprismenuitem.c:378 panel-plugin/mprismenuitem.c:451
-#: panel-plugin/mprismenuitem.c:806
+#: panel-plugin/mprismenuitem.c:381 panel-plugin/mprismenuitem.c:454
+#: panel-plugin/mprismenuitem.c:809
 msgid "Not currently playing"
 msgstr "再生していません"
