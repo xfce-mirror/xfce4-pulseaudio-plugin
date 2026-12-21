@@ -4,18 +4,18 @@
 # 
 # Translators:
 # Anders Jonsson <transifex@norsjovallen.se>, 2025
-# Arve Eriksson <031299870@telia.com>, 2017
+# Arve Eriksson <arve.eriksson@startmail.com>, 2017
 # Carlos Dz <cls567@tuta.io>, 2020
 # Luna Jernberg <droidbittin@gmail.com>, 2022-2023
-# Luna Jernberg <droidbittin@gmail.com>, 2025
+# Luna Jernberg <droidbittin@gmail.com>, 2025-2026
 # Påvel Nicklasson <pavel2@frimix.se>, 2017
 msgid ""
 msgstr ""
 "Project-Id-Version: Xfce Panel Plugins\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2025-07-18 11:07+0200\n"
+"POT-Creation-Date: 2026-12-19 12:59+0100\n"
 "PO-Revision-Date: 2015-10-05 20:18+0000\n"
-"Last-Translator: Luna Jernberg <droidbittin@gmail.com>, 2025\n"
+"Last-Translator: Luna Jernberg <droidbittin@gmail.com>, 2025-2026\n"
 "Language-Team: Swedish (http://app.transifex.com/xfce/xfce-panel-plugins/language/sv/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -24,13 +24,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: panel-plugin/pulseaudio.desktop.in.in:5
+#: panel-plugin/org.xfce.pulseaudio-plugin.desktop.in:4
 msgid "PulseAudio Plugin"
 msgstr "PulseAudio insticksprogram"
 
 #: panel-plugin/pulseaudio.desktop.in.in:6
-#: panel-plugin/pulseaudio-plugin.c:274
+#: panel-plugin/pulseaudio-plugin.c:303
 msgid "Adjust the audio volume of the PulseAudio sound system"
 msgstr "Justera ljudvolymen på PulseAudios ljudsystem"
+
+#: panel-plugin/org.xfce.pulseaudio-plugin.desktop.in:5
+msgid "Volume and media keys of the PulseAudio panel plugin"
+msgstr "Volym och mediaknappar för för PulseAudio-panelinsticksmodulen"
 
 #: panel-plugin/pulseaudio-dialog.glade:51
 msgid "None"
@@ -166,7 +171,7 @@ msgstr "Kända mediaspelare"
 msgid "Media Players"
 msgstr "Mediaspelare"
 
-#: panel-plugin/pulseaudio-dialog.c:136 panel-plugin/pulseaudio-menu.c:271
+#: panel-plugin/pulseaudio-dialog.c:130 panel-plugin/pulseaudio-menu.c:266
 #, c-format
 msgid ""
 "<big><b>Failed to execute command \"%s\".</b></big>\n"
@@ -174,60 +179,60 @@ msgid ""
 "%s"
 msgstr "<big><b>Det gick inte att köra kommandot  \"%s\".</b></big>\n\n%s"
 
-#: panel-plugin/pulseaudio-dialog.c:139 panel-plugin/pulseaudio-menu.c:274
+#: panel-plugin/pulseaudio-dialog.c:133 panel-plugin/pulseaudio-menu.c:269
 msgid "Error"
 msgstr "Fel"
 
-#: panel-plugin/pulseaudio-button.c:348 panel-plugin/pulseaudio-notify.c:184
+#: panel-plugin/pulseaudio-button.c:333 panel-plugin/pulseaudio-notify.c:176
 msgid "Not connected to the PulseAudio server"
 msgstr "Inte ansluten till PulseAudio servern"
 
-#: panel-plugin/pulseaudio-button.c:366
+#: panel-plugin/pulseaudio-button.c:351
 #, c-format
 msgid ""
 "<b>Volume %d%% (muted)</b>\n"
 "<small>%s</small>"
 msgstr "<b>Volume %d%% (tystad)</b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-button.c:368
+#: panel-plugin/pulseaudio-button.c:353
 #, c-format
 msgid ""
 "<b>Volume %d%%</b>\n"
 "<small>%s</small>"
 msgstr "<b>Volym%d%%</b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-menu.c:479
+#: panel-plugin/pulseaudio-menu.c:474
 msgid "Port"
 msgstr "Port"
 
-#: panel-plugin/pulseaudio-menu.c:580
+#: panel-plugin/pulseaudio-menu.c:574
 msgid "Output"
 msgstr "Utmatning"
 
-#: panel-plugin/pulseaudio-menu.c:624
+#: panel-plugin/pulseaudio-menu.c:618
 msgid "Input"
 msgstr "Inmatning"
 
-#: panel-plugin/pulseaudio-menu.c:726
+#: panel-plugin/pulseaudio-menu.c:720
 msgid "Choose Playlist"
 msgstr "Välj spellista"
 
 #. Audio mixers
-#: panel-plugin/pulseaudio-menu.c:761
+#: panel-plugin/pulseaudio-menu.c:755
 msgid "_Audio mixer..."
 msgstr "Lj_udmixer..."
 
-#: panel-plugin/pulseaudio-notify.c:186
+#: panel-plugin/pulseaudio-notify.c:179
 #, c-format
 msgid "Volume %d%c (muted)"
 msgstr "Volym %d%c (tystad)"
 
-#: panel-plugin/pulseaudio-notify.c:188
+#: panel-plugin/pulseaudio-notify.c:181
 #, c-format
 msgid "Volume %d%c"
 msgstr "Volym %d%c"
 
-#: panel-plugin/mprismenuitem.c:378 panel-plugin/mprismenuitem.c:451
-#: panel-plugin/mprismenuitem.c:806
+#: panel-plugin/mprismenuitem.c:381 panel-plugin/mprismenuitem.c:454
+#: panel-plugin/mprismenuitem.c:809
 msgid "Not currently playing"
 msgstr "Spelar inte för närvarande"
