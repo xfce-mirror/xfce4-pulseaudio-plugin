@@ -29,6 +29,9 @@ G_DECLARE_FINAL_TYPE (PulseaudioPlugin, pulseaudio_plugin, PULSEAUDIO, PLUGIN, X
 
 void  pulseaudio_plugin_register_type (XfcePanelTypeModule *type_module);
 
+gint  pulseaudio_scroll_event_get_step (GdkEventScroll     *event,
+                                        gdouble            *accumulated_delta);
+
 #ifdef HAVE_LIBCANBERRA
 void  pulseaudio_plugin_play_sound    (PulseaudioPlugin    *pulseaudio_plugin,
                                        const char          *event_id,

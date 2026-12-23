@@ -770,3 +770,62 @@ pulseaudio_plugin_construct (XfcePanelPlugin *plugin)
   gtk_container_add (GTK_CONTAINER (plugin), GTK_WIDGET (pulseaudio_plugin->button));
   gtk_widget_show (GTK_WIDGET (pulseaudio_plugin->button));
 }
+
+
+
+/*
+ * Get the volume step for a scroll event.
+ * The function returns 1 to increase the volume, -1 to decrease the volume,
+ * or 0 to keep the volume.
+ *
+ * A discrete event (GDK_SCROLL_UP or GDK_SCROLL_DOWN) gives one step.
+ *
+ * A smooth event (GDK_SCROLL_SMOOTH) comes from a touchpad or a trackpoint.
+ * On Wayland, it also comes from a mouse wheel. The function adds delta_y
+ * to accumulated_delta. When the absolute sum is 1.0 or more, the function
+ * gives one step and keeps only the fractional part of the sum.
+ * The function gives a maximum of one step for each event. Thus one wheel
+ * notch gives one step, also when the notch has a delta of more than 1.0.
+ */
+gint
+pulseaudio_scroll_event_get_step (GdkEventScroll *event,
+                                  gdouble        *accumulated_delta)
+{
+  gint step;
+
+  g_return_val_if_fail (event != NULL, 0);
+  g_return_val_if_fail (accumulated_delta != NULL, 0);
+
+  switch (event->direction)
+    {
+    case GDK_SCROLL_UP:
+      return 1;
+
+    case GDK_SCROLL_DOWN:
+      return -1;
+
+    case GDK_SCROLL_SMOOTH:
+      break;
+
+    default:
+      return 0;
+    }
+
+  /* When the scroll direction changes, start a new sum */
+  if ((*accumulated_delta > 0.0 && event->delta_y < 0.0)
+      || (*accumulated_delta < 0.0 && event->delta_y > 0.0))
+    *accumulated_delta = 0.0;
+
+  *accumulated_delta += event->delta_y;
+
+  if (ABS (*accumulated_delta) < 1.0)
+    return 0;
+
+  /* A positive delta_y scrolls down. Scroll down decreases the volume. */
+  step = (*accumulated_delta > 0.0) ? -1 : 1;
+
+  /* Remove the integer part and keep the fractional part */
+  *accumulated_delta -= (gint) *accumulated_delta;
+
+  return step;
+}

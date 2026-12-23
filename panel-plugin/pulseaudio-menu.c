@@ -30,6 +30,7 @@
 #include <libxfce4util/libxfce4util.h>
 #include <libxfce4ui/libxfce4ui.h>
 
+#include "pulseaudio-plugin.h"
 #include "pulseaudio-menu.h"
 #include "pulseaudio-mpris.h"
 #include "devicemenuitem.h"
@@ -49,6 +50,9 @@ struct _PulseaudioMenu
 
   GtkWidget            *output_scale;
   GtkWidget            *input_scale;
+
+  /* Sum of smooth scroll deltas that did not give a volume step yet */
+  gdouble               scroll_delta_y;
 
   gulong                connection_changed_id;
   gulong                volume_changed_id;
@@ -104,7 +108,7 @@ pulseaudio_menu_finalize (GObject *object)
 
 
 
-static void
+static gboolean
 pulseaudio_menu_output_range_scroll (GtkWidget        *widget,
                                      GdkEvent         *event,
                                      PulseaudioMenu   *menu)
@@ -113,15 +117,21 @@ pulseaudio_menu_output_range_scroll (GtkWidget        *widget,
   gdouble         volume;
   gdouble         volume_step;
   GdkEventScroll *scroll_event;
+  gint            step;
 
-  g_return_if_fail (PULSEAUDIO_IS_MENU (menu));
+  g_return_val_if_fail (PULSEAUDIO_IS_MENU (menu), FALSE);
   volume =  pulseaudio_volume_get_volume (menu->volume);
   volume_step = pulseaudio_config_get_volume_step (menu->config) / 100.0;
 
   scroll_event = (GdkEventScroll*)event;
+  step = pulseaudio_scroll_event_get_step (scroll_event, &menu->scroll_delta_y);
+  if (step == 0)
+    return TRUE;
 
-  new_volume = volume + (1.0 - 2.0 * scroll_event->direction) * volume_step;
+  new_volume = volume + step * volume_step;
   pulseaudio_volume_set_volume (menu->volume, new_volume);
+
+  return TRUE;
 }
 
 
@@ -199,7 +209,7 @@ pulseaudio_menu_active_input_port_changed (PulseaudioMenu *menu,
 
 
 
-static void
+static gboolean
 pulseaudio_menu_input_range_scroll (GtkWidget        *widget,
                                     GdkEvent         *event,
                                     PulseaudioMenu   *menu)
@@ -208,15 +218,21 @@ pulseaudio_menu_input_range_scroll (GtkWidget        *widget,
   gdouble         volume_mic;
   gdouble         volume_step;
   GdkEventScroll *scroll_event;
+  gint            step;
 
-  g_return_if_fail (PULSEAUDIO_IS_MENU (menu));
+  g_return_val_if_fail (PULSEAUDIO_IS_MENU (menu), FALSE);
   volume_mic =  pulseaudio_volume_get_volume_mic (menu->volume);
   volume_step = pulseaudio_config_get_volume_step (menu->config) / 100.0;
 
   scroll_event = (GdkEventScroll*)event;
+  step = pulseaudio_scroll_event_get_step (scroll_event, &menu->scroll_delta_y);
+  if (step == 0)
+    return TRUE;
 
-  new_volume_mic = volume_mic + (1.0 - 2.0 * scroll_event->direction) * volume_step;
+  new_volume_mic = volume_mic + step * volume_step;
   pulseaudio_volume_set_volume_mic (menu->volume, new_volume_mic);
+
+  return TRUE;
 }
 
 

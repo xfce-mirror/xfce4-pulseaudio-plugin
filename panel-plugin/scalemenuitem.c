@@ -135,7 +135,7 @@ G_GNUC_END_IGNORE_DEPRECATIONS
   /* Connect events */
   g_signal_connect (scale_item->scale, "value-changed", G_CALLBACK (xfpa_scale_menu_item_scale_value_changed), scale_item);
   g_signal_connect (scale_item->mute_toggle, "state-set", G_CALLBACK (xfpa_scale_menu_item_mute_toggle_state_set), NULL);
-  gtk_widget_add_events (GTK_WIDGET(scale_item), GDK_SCROLL_MASK|GDK_POINTER_MOTION_MASK|GDK_BUTTON_MOTION_MASK);
+  gtk_widget_add_events (GTK_WIDGET(scale_item), GDK_SCROLL_MASK|GDK_SMOOTH_SCROLL_MASK|GDK_POINTER_MOTION_MASK|GDK_BUTTON_MOTION_MASK);
 
   /* Keep references to the widgets */
   g_object_ref (scale_item->image);
