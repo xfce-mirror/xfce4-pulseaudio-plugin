@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xfce Panel Plugins\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2025-07-18 11:07+0200\n"
+"POT-Creation-Date: 2026-12-24 00:59+0100\n"
 "PO-Revision-Date: 2015-10-05 20:18+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Uyghur (http://app.transifex.com/xfce/xfce-panel-plugins/language/ug/)\n"
@@ -18,13 +18,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: panel-plugin/pulseaudio.desktop.in.in:5
+#: panel-plugin/org.xfce.pulseaudio-plugin.desktop.in:4
 msgid "PulseAudio Plugin"
 msgstr "PulseAudio قىستۇرمىسى"
 
 #: panel-plugin/pulseaudio.desktop.in.in:6
-#: panel-plugin/pulseaudio-plugin.c:274
+#: panel-plugin/pulseaudio-plugin.c:303
 msgid "Adjust the audio volume of the PulseAudio sound system"
 msgstr "PulseAudio ئاۋاز سىستېمىسىنىڭ ئاۋاز مىقدارىنى تەڭشەيدۇ"
+
+#: panel-plugin/org.xfce.pulseaudio-plugin.desktop.in:5
+msgid "Volume and media keys of the PulseAudio panel plugin"
+msgstr ""
 
 #: panel-plugin/pulseaudio-dialog.glade:51
 msgid "None"
@@ -66,101 +71,113 @@ msgid ""
 "Enables audio feedback when using multimedia keys to change the volume."
 msgstr "كۆپ ۋاسىتە كۇنۇپكا ئىشلىتىپ ئاۋازنى ئۆزگەرتكەندە ئاۋاز ئىنكاسىنى قوزغىتىدۇ."
 
-#: panel-plugin/pulseaudio-dialog.glade:185
-msgid "Always display the recording _indicator"
-msgstr "ھەمىشە ئۈن خاتىرىلىگۈچ كۆرسەتكۈچىنى كۆرسىتىدۇ(_I)"
+#: panel-plugin/pulseaudio-dialog.glade:193
+msgid "Display the recording _indicator:"
+msgstr ""
 
-#: panel-plugin/pulseaudio-dialog.glade:208
+#: panel-plugin/pulseaudio-dialog.glade:210
+msgid "Never"
+msgstr ""
+
+#: panel-plugin/pulseaudio-dialog.glade:211
+msgid "While recording"
+msgstr ""
+
+#: panel-plugin/pulseaudio-dialog.glade:212
+msgid "Always"
+msgstr ""
+
+#: panel-plugin/pulseaudio-dialog.glade:237
 msgid "Show volume _notifications:"
 msgstr "ئاۋاز مىقدارى ئۇقتۇرۇشىنى كۆرسىتىدۇ(_N):"
 
-#: panel-plugin/pulseaudio-dialog.glade:222
+#: panel-plugin/pulseaudio-dialog.glade:251
 msgid "Mute/unmute is notified in all modes except \"None\""
 msgstr "«يوق» تىن باشقا بارلىق ھالەتتە ئۈنسىز/ئۈنلۈك ھالىتىنى ئۇقتۇرىدۇ"
 
-#: panel-plugin/pulseaudio-dialog.glade:248
+#: panel-plugin/pulseaudio-dialog.glade:277
 msgid "Step size used when adjusting volume with mouse wheel or hotkeys."
 msgstr "چاشقىنەك غالتىكى ياكى تېزلەتمە كۇنۇپكىدا ئاۋاز مىقدارىنى تەڭشىگەندىكى قەدەم ئۇزۇنلۇقى."
 
-#: panel-plugin/pulseaudio-dialog.glade:254
+#: panel-plugin/pulseaudio-dialog.glade:283
 msgid "_Volume step:"
 msgstr "ئاۋاز مىقدارى قەدەم ئۇزۇنلۇقى(_V):"
 
-#: panel-plugin/pulseaudio-dialog.glade:300
+#: panel-plugin/pulseaudio-dialog.glade:329
 msgid "M_aximum volume:"
 msgstr "ئەڭ يۇقىرى ئاۋاز(_A):"
 
-#: panel-plugin/pulseaudio-dialog.glade:345
+#: panel-plugin/pulseaudio-dialog.glade:374
 msgid "Behaviour"
 msgstr "قىلمىش"
 
-#: panel-plugin/pulseaudio-dialog.glade:380
+#: panel-plugin/pulseaudio-dialog.glade:409
 msgid "Audio _Mixer"
 msgstr "ئۈن بىرىكتۈرگۈچ"
 
-#: panel-plugin/pulseaudio-dialog.glade:392
+#: panel-plugin/pulseaudio-dialog.glade:421
 msgid ""
 "Audio mixer command that can be executed from the context menu, e.g. "
 "\"pavucontrol\", \"unity-control-center sound\"."
 msgstr "مەزمۇن تىزىملىكىدىن ئىجرا قىلغىلى بولىدىغان ئۈن بىرىكتۈرگۈچ بۇيرۇقى، مەسىلەن، «pavucontrol» ۋە «unity-control-center sound»."
 
-#: panel-plugin/pulseaudio-dialog.glade:405
+#: panel-plugin/pulseaudio-dialog.glade:434
 msgid "_Run Audio Mixer..."
 msgstr "ئۈن بىرىكتۈرگۈچنى قوزغات(_R)…"
 
-#: panel-plugin/pulseaudio-dialog.glade:427
+#: panel-plugin/pulseaudio-dialog.glade:456
 msgid "Sound Settings"
 msgstr "ئاۋاز تەڭشىكى"
 
-#: panel-plugin/pulseaudio-dialog.glade:446
+#: panel-plugin/pulseaudio-dialog.glade:475
 msgid "General"
 msgstr "ئادەتتىكى"
 
-#: panel-plugin/pulseaudio-dialog.glade:478
+#: panel-plugin/pulseaudio-dialog.glade:507
 msgid "Control Playback of Media Players"
 msgstr "ۋاسىتە قويغۇچنىڭ ياندۇرۇپ قويۇشىنى تىزگىنلەيدۇ"
 
-#: panel-plugin/pulseaudio-dialog.glade:521
+#: panel-plugin/pulseaudio-dialog.glade:550
 msgid "Enable multimedia keys for playback control"
 msgstr "ياندۇرۇپ قويۇشنى تىزگىنلەشنىڭ كۆپ ۋاسىتە كۇنۇپكىسىنى قوزغىتىدۇ"
 
-#: panel-plugin/pulseaudio-dialog.glade:536
+#: panel-plugin/pulseaudio-dialog.glade:565
 msgid "Send multimedia keys to all players"
 msgstr "بارلىق قويغۇچقا كۆپ ۋاسىتە كۇنۇپكىسى يوللايدۇ"
 
-#: panel-plugin/pulseaudio-dialog.glade:551
+#: panel-plugin/pulseaudio-dialog.glade:580
 msgid "Enable experimental window focus support"
 msgstr "تەجرىبە كۆزنەك فوكۇس نۇقتىسىنى قوللاشنى قوزغىتىدۇ"
 
-#: panel-plugin/pulseaudio-dialog.glade:629
+#: panel-plugin/pulseaudio-dialog.glade:658
 msgid "Name"
 msgstr "ئاتى"
 
-#: panel-plugin/pulseaudio-dialog.glade:641
+#: panel-plugin/pulseaudio-dialog.glade:670
 msgid "Persistent"
 msgstr "ئۈزلۈكسىز"
 
-#: panel-plugin/pulseaudio-dialog.glade:652
+#: panel-plugin/pulseaudio-dialog.glade:681
 msgid "Ignored"
 msgstr "پەرۋا قىلمىغان"
 
-#: panel-plugin/pulseaudio-dialog.glade:672
+#: panel-plugin/pulseaudio-dialog.glade:701
 msgid "Clear Known Items"
 msgstr "تونۇش تۈرنى تازىلا"
 
-#: panel-plugin/pulseaudio-dialog.glade:694
+#: panel-plugin/pulseaudio-dialog.glade:723
 msgid "Please restart the players to make them visible again."
 msgstr "ئۇلارنى قايتا كۆرسىتىش ئۈچۈن قويغۇچنى قايتا قوزغىتىڭ."
 
-#: panel-plugin/pulseaudio-dialog.glade:717
+#: panel-plugin/pulseaudio-dialog.glade:746
 msgid "Known Media Players"
 msgstr "تونۇش ۋاسىتە قويغۇچ"
 
-#: panel-plugin/pulseaudio-dialog.glade:739
+#: panel-plugin/pulseaudio-dialog.glade:768
 msgid "Media Players"
 msgstr "ۋاسىتە قويغۇچ"
 
-#: panel-plugin/pulseaudio-dialog.c:136 panel-plugin/pulseaudio-menu.c:271
+#: panel-plugin/pulseaudio-dialog.c:130 panel-plugin/pulseaudio-menu.c:282
 #, c-format
 msgid ""
 "<big><b>Failed to execute command \"%s\".</b></big>\n"
@@ -168,60 +185,60 @@ msgid ""
 "%s"
 msgstr "<big><b>«%s» بۇيرۇقنى ئىجرا قىلالمىدى.</b></big>\n\n%s"
 
-#: panel-plugin/pulseaudio-dialog.c:139 panel-plugin/pulseaudio-menu.c:274
+#: panel-plugin/pulseaudio-dialog.c:133 panel-plugin/pulseaudio-menu.c:285
 msgid "Error"
 msgstr "خاتالىق"
 
-#: panel-plugin/pulseaudio-button.c:348 panel-plugin/pulseaudio-notify.c:184
+#: panel-plugin/pulseaudio-button.c:353 panel-plugin/pulseaudio-notify.c:176
 msgid "Not connected to the PulseAudio server"
 msgstr "PulseAudio مۇلازىمېتىرىغا باغلانمىدى"
 
-#: panel-plugin/pulseaudio-button.c:366
+#: panel-plugin/pulseaudio-button.c:371
 #, c-format
 msgid ""
 "<b>Volume %d%% (muted)</b>\n"
 "<small>%s</small>"
 msgstr "<b>ئاۋاز مىقدارى %d%% (ئۈنسىز)</b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-button.c:368
+#: panel-plugin/pulseaudio-button.c:373
 #, c-format
 msgid ""
 "<b>Volume %d%%</b>\n"
 "<small>%s</small>"
 msgstr "<b>ئاۋاز مىقدارى %d%%</b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-menu.c:479
+#: panel-plugin/pulseaudio-menu.c:490
 msgid "Port"
 msgstr "ئېغىز"
 
-#: panel-plugin/pulseaudio-menu.c:580
+#: panel-plugin/pulseaudio-menu.c:590
 msgid "Output"
 msgstr "چىقار"
 
-#: panel-plugin/pulseaudio-menu.c:624
+#: panel-plugin/pulseaudio-menu.c:634
 msgid "Input"
 msgstr "كىرگۈز"
 
-#: panel-plugin/pulseaudio-menu.c:726
+#: panel-plugin/pulseaudio-menu.c:736
 msgid "Choose Playlist"
 msgstr "قويۇش تىزىمىنى تاللا"
 
 #. Audio mixers
-#: panel-plugin/pulseaudio-menu.c:761
+#: panel-plugin/pulseaudio-menu.c:771
 msgid "_Audio mixer..."
 msgstr "ئۈن بىرىكتۈرگۈچ(_A)…"
 
-#: panel-plugin/pulseaudio-notify.c:186
+#: panel-plugin/pulseaudio-notify.c:179
 #, c-format
 msgid "Volume %d%c (muted)"
 msgstr "ئاۋاز مىقدارى %d%c (ئۈنسىز)"
 
-#: panel-plugin/pulseaudio-notify.c:188
+#: panel-plugin/pulseaudio-notify.c:181
 #, c-format
 msgid "Volume %d%c"
 msgstr "ئاۋاز مىقدارى %d%c"
 
-#: panel-plugin/mprismenuitem.c:378 panel-plugin/mprismenuitem.c:451
-#: panel-plugin/mprismenuitem.c:806
+#: panel-plugin/mprismenuitem.c:381 panel-plugin/mprismenuitem.c:454
+#: panel-plugin/mprismenuitem.c:809
 msgid "Not currently playing"
 msgstr "ھازىر قويۇلمايۋاتىدۇ"
