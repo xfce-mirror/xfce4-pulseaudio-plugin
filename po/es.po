@@ -7,14 +7,14 @@
 # Casper, 2020
 # Ignacio Poggi <ignaciop.3@gmail.com>, 2023,2025
 # Jaime Marquínez Ferrándiz, 2017-2018
-# Pablo Lezaeta Reyes <prflr88@gmail.com>, 2017-2018
-# Pablo Lezaeta Reyes <prflr88@gmail.com>, 2017
+# prflr88 <prflr88@gmail.com>, 2017-2018
+# prflr88 <prflr88@gmail.com>, 2017
 # Toni Estévez <toni.estevez@gmail.com>, 2021-2023
 msgid ""
 msgstr ""
 "Project-Id-Version: Xfce Panel Plugins\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2025-07-18 11:07+0200\n"
+"POT-Creation-Date: 2026-12-24 00:59+0100\n"
 "PO-Revision-Date: 2015-10-05 20:18+0000\n"
 "Last-Translator: Ignacio Poggi <ignaciop.3@gmail.com>, 2023,2025\n"
 "Language-Team: Spanish (http://app.transifex.com/xfce/xfce-panel-plugins/language/es/)\n"
@@ -25,13 +25,18 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
 #: panel-plugin/pulseaudio.desktop.in.in:5
+#: panel-plugin/org.xfce.pulseaudio-plugin.desktop.in:4
 msgid "PulseAudio Plugin"
 msgstr "PulseAudio"
 
 #: panel-plugin/pulseaudio.desktop.in.in:6
-#: panel-plugin/pulseaudio-plugin.c:274
+#: panel-plugin/pulseaudio-plugin.c:303
 msgid "Adjust the audio volume of the PulseAudio sound system"
 msgstr "Ajusta el volumen del sistema de sonido PulseAudio"
+
+#: panel-plugin/org.xfce.pulseaudio-plugin.desktop.in:5
+msgid "Volume and media keys of the PulseAudio panel plugin"
+msgstr ""
 
 #: panel-plugin/pulseaudio-dialog.glade:51
 msgid "None"
@@ -73,101 +78,113 @@ msgid ""
 "Enables audio feedback when using multimedia keys to change the volume."
 msgstr "Activa la respuesta de sonido al usar las teclas multimedia para cambiar el volumen."
 
-#: panel-plugin/pulseaudio-dialog.glade:185
-msgid "Always display the recording _indicator"
-msgstr "Mostrar siempre el indicador de grabación"
+#: panel-plugin/pulseaudio-dialog.glade:193
+msgid "Display the recording _indicator:"
+msgstr ""
 
-#: panel-plugin/pulseaudio-dialog.glade:208
+#: panel-plugin/pulseaudio-dialog.glade:210
+msgid "Never"
+msgstr ""
+
+#: panel-plugin/pulseaudio-dialog.glade:211
+msgid "While recording"
+msgstr ""
+
+#: panel-plugin/pulseaudio-dialog.glade:212
+msgid "Always"
+msgstr ""
+
+#: panel-plugin/pulseaudio-dialog.glade:237
 msgid "Show volume _notifications:"
 msgstr "Mostrar _notificaciones de volumen"
 
-#: panel-plugin/pulseaudio-dialog.glade:222
+#: panel-plugin/pulseaudio-dialog.glade:251
 msgid "Mute/unmute is notified in all modes except \"None\""
 msgstr "Silenciar o no silenciar se notifica en todos los modos excepto en «Ninguno»"
 
-#: panel-plugin/pulseaudio-dialog.glade:248
+#: panel-plugin/pulseaudio-dialog.glade:277
 msgid "Step size used when adjusting volume with mouse wheel or hotkeys."
 msgstr "Tamaño del paso utilizado al ajustar el volumen con la rueda del ratón o las teclas de acceso rápido."
 
-#: panel-plugin/pulseaudio-dialog.glade:254
+#: panel-plugin/pulseaudio-dialog.glade:283
 msgid "_Volume step:"
 msgstr "Paso del _volumen:"
 
-#: panel-plugin/pulseaudio-dialog.glade:300
+#: panel-plugin/pulseaudio-dialog.glade:329
 msgid "M_aximum volume:"
 msgstr "Volumen máximo:"
 
-#: panel-plugin/pulseaudio-dialog.glade:345
+#: panel-plugin/pulseaudio-dialog.glade:374
 msgid "Behaviour"
 msgstr "Comportamiento"
 
-#: panel-plugin/pulseaudio-dialog.glade:380
+#: panel-plugin/pulseaudio-dialog.glade:409
 msgid "Audio _Mixer"
 msgstr "_Mezclador de audio"
 
-#: panel-plugin/pulseaudio-dialog.glade:392
+#: panel-plugin/pulseaudio-dialog.glade:421
 msgid ""
 "Audio mixer command that can be executed from the context menu, e.g. "
 "\"pavucontrol\", \"unity-control-center sound\"."
 msgstr "Orden del mezclador de audio que se puede ejecutar desde el menú contextual, por ejemplo, «pavucontrol»."
 
-#: panel-plugin/pulseaudio-dialog.glade:405
+#: panel-plugin/pulseaudio-dialog.glade:434
 msgid "_Run Audio Mixer..."
 msgstr "_Ejecutar el mezclador de audio..."
 
-#: panel-plugin/pulseaudio-dialog.glade:427
+#: panel-plugin/pulseaudio-dialog.glade:456
 msgid "Sound Settings"
 msgstr "Configuración del sonido"
 
-#: panel-plugin/pulseaudio-dialog.glade:446
+#: panel-plugin/pulseaudio-dialog.glade:475
 msgid "General"
 msgstr "General"
 
-#: panel-plugin/pulseaudio-dialog.glade:478
+#: panel-plugin/pulseaudio-dialog.glade:507
 msgid "Control Playback of Media Players"
 msgstr "Controlar la reproducción de los reproductores multimedia"
 
-#: panel-plugin/pulseaudio-dialog.glade:521
+#: panel-plugin/pulseaudio-dialog.glade:550
 msgid "Enable multimedia keys for playback control"
 msgstr "Activar las teclas multimedia para el control de la reproducción"
 
-#: panel-plugin/pulseaudio-dialog.glade:536
+#: panel-plugin/pulseaudio-dialog.glade:565
 msgid "Send multimedia keys to all players"
 msgstr "Enviar teclas multimedia a todos los reproductores."
 
-#: panel-plugin/pulseaudio-dialog.glade:551
+#: panel-plugin/pulseaudio-dialog.glade:580
 msgid "Enable experimental window focus support"
 msgstr "Activar la compatibilidad experimental con el enfoque de la ventana"
 
-#: panel-plugin/pulseaudio-dialog.glade:629
+#: panel-plugin/pulseaudio-dialog.glade:658
 msgid "Name"
 msgstr "Nombre"
 
-#: panel-plugin/pulseaudio-dialog.glade:641
+#: panel-plugin/pulseaudio-dialog.glade:670
 msgid "Persistent"
 msgstr "Persistente"
 
-#: panel-plugin/pulseaudio-dialog.glade:652
+#: panel-plugin/pulseaudio-dialog.glade:681
 msgid "Ignored"
 msgstr "Ignorado"
 
-#: panel-plugin/pulseaudio-dialog.glade:672
+#: panel-plugin/pulseaudio-dialog.glade:701
 msgid "Clear Known Items"
 msgstr "Borrar los elementos conocidos"
 
-#: panel-plugin/pulseaudio-dialog.glade:694
+#: panel-plugin/pulseaudio-dialog.glade:723
 msgid "Please restart the players to make them visible again."
 msgstr "Reinicie los reproductores para que vuelvan a ser visibles."
 
-#: panel-plugin/pulseaudio-dialog.glade:717
+#: panel-plugin/pulseaudio-dialog.glade:746
 msgid "Known Media Players"
 msgstr "Reproductores multimedia conocidos"
 
-#: panel-plugin/pulseaudio-dialog.glade:739
+#: panel-plugin/pulseaudio-dialog.glade:768
 msgid "Media Players"
 msgstr "Reproductores multimedia"
 
-#: panel-plugin/pulseaudio-dialog.c:136 panel-plugin/pulseaudio-menu.c:271
+#: panel-plugin/pulseaudio-dialog.c:130 panel-plugin/pulseaudio-menu.c:282
 #, c-format
 msgid ""
 "<big><b>Failed to execute command \"%s\".</b></big>\n"
@@ -175,60 +192,60 @@ msgid ""
 "%s"
 msgstr "<big><b>Error al ejecutar la orden «%s».</b></big>\n\n%s"
 
-#: panel-plugin/pulseaudio-dialog.c:139 panel-plugin/pulseaudio-menu.c:274
+#: panel-plugin/pulseaudio-dialog.c:133 panel-plugin/pulseaudio-menu.c:285
 msgid "Error"
 msgstr "Error"
 
-#: panel-plugin/pulseaudio-button.c:348 panel-plugin/pulseaudio-notify.c:184
+#: panel-plugin/pulseaudio-button.c:353 panel-plugin/pulseaudio-notify.c:176
 msgid "Not connected to the PulseAudio server"
 msgstr "Sin conexión con el servidor PulseAudio"
 
-#: panel-plugin/pulseaudio-button.c:366
+#: panel-plugin/pulseaudio-button.c:371
 #, c-format
 msgid ""
 "<b>Volume %d%% (muted)</b>\n"
 "<small>%s</small>"
 msgstr "<b>Volume %d%% (silenciado) </b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-button.c:368
+#: panel-plugin/pulseaudio-button.c:373
 #, c-format
 msgid ""
 "<b>Volume %d%%</b>\n"
 "<small>%s</small>"
 msgstr "<b>Volumen %d %%</b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-menu.c:479
+#: panel-plugin/pulseaudio-menu.c:490
 msgid "Port"
 msgstr "Puerto"
 
-#: panel-plugin/pulseaudio-menu.c:580
+#: panel-plugin/pulseaudio-menu.c:590
 msgid "Output"
 msgstr "Salida"
 
-#: panel-plugin/pulseaudio-menu.c:624
+#: panel-plugin/pulseaudio-menu.c:634
 msgid "Input"
 msgstr "Entrada"
 
-#: panel-plugin/pulseaudio-menu.c:726
+#: panel-plugin/pulseaudio-menu.c:736
 msgid "Choose Playlist"
 msgstr "Elija la lista de reproducción"
 
 #. Audio mixers
-#: panel-plugin/pulseaudio-menu.c:761
+#: panel-plugin/pulseaudio-menu.c:771
 msgid "_Audio mixer..."
 msgstr "Mezclador de _audio..."
 
-#: panel-plugin/pulseaudio-notify.c:186
+#: panel-plugin/pulseaudio-notify.c:179
 #, c-format
 msgid "Volume %d%c (muted)"
 msgstr "Volumen: %d%c (silenciado)"
 
-#: panel-plugin/pulseaudio-notify.c:188
+#: panel-plugin/pulseaudio-notify.c:181
 #, c-format
 msgid "Volume %d%c"
 msgstr "Volumen: %d%c"
 
-#: panel-plugin/mprismenuitem.c:378 panel-plugin/mprismenuitem.c:451
-#: panel-plugin/mprismenuitem.c:806
+#: panel-plugin/mprismenuitem.c:381 panel-plugin/mprismenuitem.c:454
+#: panel-plugin/mprismenuitem.c:809
 msgid "Not currently playing"
 msgstr "No se está reproduciendo"
