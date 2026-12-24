@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xfce Panel Plugins\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-12-19 12:59+0100\n"
+"POT-Creation-Date: 2026-12-24 00:59+0100\n"
 "PO-Revision-Date: 2015-10-05 20:18+0000\n"
 "Last-Translator: Besnik Bleta <besnik@programeshqip.org>, 2022-2023,2026\n"
 "Language-Team: Albanian (http://app.transifex.com/xfce/xfce-panel-plugins/language/sq/)\n"
@@ -73,101 +73,113 @@ msgid ""
 "Enables audio feedback when using multimedia keys to change the volume."
 msgstr "Aktivizon sinjalizim audio, kur për ndryshim volumi përdoren taste multimedia."
 
-#: panel-plugin/pulseaudio-dialog.glade:185
-msgid "Always display the recording _indicator"
-msgstr "Shfaqe përherë tregues_in e regjistrimeve"
+#: panel-plugin/pulseaudio-dialog.glade:193
+msgid "Display the recording _indicator:"
+msgstr "Shfaqe _treguesin e incizimit:"
 
-#: panel-plugin/pulseaudio-dialog.glade:208
+#: panel-plugin/pulseaudio-dialog.glade:210
+msgid "Never"
+msgstr "Kurrë"
+
+#: panel-plugin/pulseaudio-dialog.glade:211
+msgid "While recording"
+msgstr "Teksa incizohet"
+
+#: panel-plugin/pulseaudio-dialog.glade:212
+msgid "Always"
+msgstr "Përherë"
+
+#: panel-plugin/pulseaudio-dialog.glade:237
 msgid "Show volume _notifications:"
 msgstr "Shfaq _njoftime për volumin:"
 
-#: panel-plugin/pulseaudio-dialog.glade:222
+#: panel-plugin/pulseaudio-dialog.glade:251
 msgid "Mute/unmute is notified in all modes except \"None\""
 msgstr "Heshtim/çheshtim njoftohet nën krejt mënyrat, hiq atë “Asnjë”"
 
-#: panel-plugin/pulseaudio-dialog.glade:248
+#: panel-plugin/pulseaudio-dialog.glade:277
 msgid "Step size used when adjusting volume with mouse wheel or hotkeys."
 msgstr "Madhësi hapi e përdorur kur përimtohet volumi me rrotëzën e miut ose taste shkurtore."
 
-#: panel-plugin/pulseaudio-dialog.glade:254
+#: panel-plugin/pulseaudio-dialog.glade:283
 msgid "_Volume step:"
 msgstr "Hap _volumi:"
 
-#: panel-plugin/pulseaudio-dialog.glade:300
+#: panel-plugin/pulseaudio-dialog.glade:329
 msgid "M_aximum volume:"
 msgstr "Volum _maksimum:"
 
-#: panel-plugin/pulseaudio-dialog.glade:345
+#: panel-plugin/pulseaudio-dialog.glade:374
 msgid "Behaviour"
 msgstr "Sjellje"
 
-#: panel-plugin/pulseaudio-dialog.glade:380
+#: panel-plugin/pulseaudio-dialog.glade:409
 msgid "Audio _Mixer"
 msgstr "_Përzierës Audio"
 
-#: panel-plugin/pulseaudio-dialog.glade:392
+#: panel-plugin/pulseaudio-dialog.glade:421
 msgid ""
 "Audio mixer command that can be executed from the context menu, e.g. "
 "\"pavucontrol\", \"unity-control-center sound\"."
 msgstr "Urdhër përzierësi audio që mund të ekzekutohet prej menusë së kontekstit, p.sh., \"pavucontrol\", \"unity-control-center sound\"."
 
-#: panel-plugin/pulseaudio-dialog.glade:405
+#: panel-plugin/pulseaudio-dialog.glade:434
 msgid "_Run Audio Mixer..."
 msgstr "_Xhironi Përzierës Audio…"
 
-#: panel-plugin/pulseaudio-dialog.glade:427
+#: panel-plugin/pulseaudio-dialog.glade:456
 msgid "Sound Settings"
 msgstr "Rregullime Zëri"
 
-#: panel-plugin/pulseaudio-dialog.glade:446
+#: panel-plugin/pulseaudio-dialog.glade:475
 msgid "General"
 msgstr "Të përgjithshme"
 
-#: panel-plugin/pulseaudio-dialog.glade:478
+#: panel-plugin/pulseaudio-dialog.glade:507
 msgid "Control Playback of Media Players"
 msgstr "Kontrolloni Lojën e Lojtësve Media"
 
-#: panel-plugin/pulseaudio-dialog.glade:521
+#: panel-plugin/pulseaudio-dialog.glade:550
 msgid "Enable multimedia keys for playback control"
 msgstr "Aktivizo taste multimeda për kontroll loje"
 
-#: panel-plugin/pulseaudio-dialog.glade:536
+#: panel-plugin/pulseaudio-dialog.glade:565
 msgid "Send multimedia keys to all players"
 msgstr "Dërgo kyçe multimedia te krejt lojtësit "
 
-#: panel-plugin/pulseaudio-dialog.glade:551
+#: panel-plugin/pulseaudio-dialog.glade:580
 msgid "Enable experimental window focus support"
 msgstr "Aktivizo mbulim eksperimental fokusi dritareje"
 
-#: panel-plugin/pulseaudio-dialog.glade:629
+#: panel-plugin/pulseaudio-dialog.glade:658
 msgid "Name"
 msgstr "Emër"
 
-#: panel-plugin/pulseaudio-dialog.glade:641
+#: panel-plugin/pulseaudio-dialog.glade:670
 msgid "Persistent"
 msgstr ""
 
-#: panel-plugin/pulseaudio-dialog.glade:652
+#: panel-plugin/pulseaudio-dialog.glade:681
 msgid "Ignored"
 msgstr "I shpërfillur"
 
-#: panel-plugin/pulseaudio-dialog.glade:672
+#: panel-plugin/pulseaudio-dialog.glade:701
 msgid "Clear Known Items"
 msgstr "Spastro Elementë të Njohur"
 
-#: panel-plugin/pulseaudio-dialog.glade:694
+#: panel-plugin/pulseaudio-dialog.glade:723
 msgid "Please restart the players to make them visible again."
 msgstr "Ju lutemi, rinisni lojtësit, që t’i bëni sërish të dukshëm."
 
-#: panel-plugin/pulseaudio-dialog.glade:717
+#: panel-plugin/pulseaudio-dialog.glade:746
 msgid "Known Media Players"
 msgstr "Lojtës Media të Ditur"
 
-#: panel-plugin/pulseaudio-dialog.glade:739
+#: panel-plugin/pulseaudio-dialog.glade:768
 msgid "Media Players"
 msgstr "Lojtës Media"
 
-#: panel-plugin/pulseaudio-dialog.c:130 panel-plugin/pulseaudio-menu.c:266
+#: panel-plugin/pulseaudio-dialog.c:130 panel-plugin/pulseaudio-menu.c:282
 #, c-format
 msgid ""
 "<big><b>Failed to execute command \"%s\".</b></big>\n"
@@ -175,46 +187,46 @@ msgid ""
 "%s"
 msgstr "<big><b>S’u arrit të përmbushej urdhri \"%s\".</b></big>\n\n%s"
 
-#: panel-plugin/pulseaudio-dialog.c:133 panel-plugin/pulseaudio-menu.c:269
+#: panel-plugin/pulseaudio-dialog.c:133 panel-plugin/pulseaudio-menu.c:285
 msgid "Error"
 msgstr "Gabim"
 
-#: panel-plugin/pulseaudio-button.c:333 panel-plugin/pulseaudio-notify.c:176
+#: panel-plugin/pulseaudio-button.c:353 panel-plugin/pulseaudio-notify.c:176
 msgid "Not connected to the PulseAudio server"
 msgstr "I palidhur te shërbyesi PulseAudio"
 
-#: panel-plugin/pulseaudio-button.c:351
+#: panel-plugin/pulseaudio-button.c:371
 #, c-format
 msgid ""
 "<b>Volume %d%% (muted)</b>\n"
 "<small>%s</small>"
 msgstr "<b>Volum %d%% (heshtuar)</b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-button.c:353
+#: panel-plugin/pulseaudio-button.c:373
 #, c-format
 msgid ""
 "<b>Volume %d%%</b>\n"
 "<small>%s</small>"
 msgstr "<b>Volum %d%%</b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-menu.c:474
+#: panel-plugin/pulseaudio-menu.c:490
 msgid "Port"
 msgstr ""
 
-#: panel-plugin/pulseaudio-menu.c:574
+#: panel-plugin/pulseaudio-menu.c:590
 msgid "Output"
 msgstr "Dalje"
 
-#: panel-plugin/pulseaudio-menu.c:618
+#: panel-plugin/pulseaudio-menu.c:634
 msgid "Input"
 msgstr "Hyrje"
 
-#: panel-plugin/pulseaudio-menu.c:720
+#: panel-plugin/pulseaudio-menu.c:736
 msgid "Choose Playlist"
 msgstr "Zgjidhni Luajlistë"
 
 #. Audio mixers
-#: panel-plugin/pulseaudio-menu.c:755
+#: panel-plugin/pulseaudio-menu.c:771
 msgid "_Audio mixer..."
 msgstr "Përzierës _audio…"
 
