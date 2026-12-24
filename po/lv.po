@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xfce Panel Plugins\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-12-19 12:59+0100\n"
+"POT-Creation-Date: 2026-12-24 00:59+0100\n"
 "PO-Revision-Date: 2015-10-05 20:18+0000\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>, 2026\n"
 "Language-Team: Latvian (http://app.transifex.com/xfce/xfce-panel-plugins/language/lv/)\n"
@@ -72,101 +72,113 @@ msgid ""
 "Enables audio feedback when using multimedia keys to change the volume."
 msgstr "Iespējo skaņas atgriezenisko saiti, mainot skaļumu ar multivides taustiņiem."
 
-#: panel-plugin/pulseaudio-dialog.glade:185
-msgid "Always display the recording _indicator"
-msgstr "Vienmēr rādīt ierakstīšanas _indikatoru"
+#: panel-plugin/pulseaudio-dialog.glade:193
+msgid "Display the recording _indicator:"
+msgstr ""
 
-#: panel-plugin/pulseaudio-dialog.glade:208
+#: panel-plugin/pulseaudio-dialog.glade:210
+msgid "Never"
+msgstr ""
+
+#: panel-plugin/pulseaudio-dialog.glade:211
+msgid "While recording"
+msgstr ""
+
+#: panel-plugin/pulseaudio-dialog.glade:212
+msgid "Always"
+msgstr ""
+
+#: panel-plugin/pulseaudio-dialog.glade:237
 msgid "Show volume _notifications:"
 msgstr "Rādīt skaļuma _paziņojumus:"
 
-#: panel-plugin/pulseaudio-dialog.glade:222
+#: panel-plugin/pulseaudio-dialog.glade:251
 msgid "Mute/unmute is notified in all modes except \"None\""
 msgstr "Par skaņas izslēgšanu/ieslēgšanu tiek paziņots visos režīmos, izņemot „Nav”"
 
-#: panel-plugin/pulseaudio-dialog.glade:248
+#: panel-plugin/pulseaudio-dialog.glade:277
 msgid "Step size used when adjusting volume with mouse wheel or hotkeys."
 msgstr "Solis, ko izmanto, regulējot skaļumu ar peles ritenīti vai saīsnēm."
 
-#: panel-plugin/pulseaudio-dialog.glade:254
+#: panel-plugin/pulseaudio-dialog.glade:283
 msgid "_Volume step:"
 msgstr "Skaļuma _solis:"
 
-#: panel-plugin/pulseaudio-dialog.glade:300
+#: panel-plugin/pulseaudio-dialog.glade:329
 msgid "M_aximum volume:"
 msgstr "Ma_ksimālais skaļums:"
 
-#: panel-plugin/pulseaudio-dialog.glade:345
+#: panel-plugin/pulseaudio-dialog.glade:374
 msgid "Behaviour"
 msgstr "Uzvedība"
 
-#: panel-plugin/pulseaudio-dialog.glade:380
+#: panel-plugin/pulseaudio-dialog.glade:409
 msgid "Audio _Mixer"
 msgstr "Audio _jaucējs"
 
-#: panel-plugin/pulseaudio-dialog.glade:392
+#: panel-plugin/pulseaudio-dialog.glade:421
 msgid ""
 "Audio mixer command that can be executed from the context menu, e.g. "
 "\"pavucontrol\", \"unity-control-center sound\"."
 msgstr "Audio jaucēja komanda, ko var izpildīt no konteksta izvēlnes, piemēram, „pavucontrol”, „unity-control-center sound”."
 
-#: panel-plugin/pulseaudio-dialog.glade:405
+#: panel-plugin/pulseaudio-dialog.glade:434
 msgid "_Run Audio Mixer..."
 msgstr "_Palaist audio jaucēju..."
 
-#: panel-plugin/pulseaudio-dialog.glade:427
+#: panel-plugin/pulseaudio-dialog.glade:456
 msgid "Sound Settings"
 msgstr "Skaņas iestatījumi"
 
-#: panel-plugin/pulseaudio-dialog.glade:446
+#: panel-plugin/pulseaudio-dialog.glade:475
 msgid "General"
 msgstr "Vispārīgi"
 
-#: panel-plugin/pulseaudio-dialog.glade:478
+#: panel-plugin/pulseaudio-dialog.glade:507
 msgid "Control Playback of Media Players"
 msgstr "Vadīt multivides atskaņotāju atskaņošanu"
 
-#: panel-plugin/pulseaudio-dialog.glade:521
+#: panel-plugin/pulseaudio-dialog.glade:550
 msgid "Enable multimedia keys for playback control"
 msgstr "Iespējot multivides taustiņus atskaņošanas vadībai"
 
-#: panel-plugin/pulseaudio-dialog.glade:536
+#: panel-plugin/pulseaudio-dialog.glade:565
 msgid "Send multimedia keys to all players"
 msgstr "Sūtīt multivides taustiņus visiem atskaņotājiem"
 
-#: panel-plugin/pulseaudio-dialog.glade:551
+#: panel-plugin/pulseaudio-dialog.glade:580
 msgid "Enable experimental window focus support"
 msgstr "Iespējot eksperimentālu logu fokusa atbalstu"
 
-#: panel-plugin/pulseaudio-dialog.glade:629
+#: panel-plugin/pulseaudio-dialog.glade:658
 msgid "Name"
 msgstr "Nosaukums"
 
-#: panel-plugin/pulseaudio-dialog.glade:641
+#: panel-plugin/pulseaudio-dialog.glade:670
 msgid "Persistent"
 msgstr "Pastāvīgs"
 
-#: panel-plugin/pulseaudio-dialog.glade:652
+#: panel-plugin/pulseaudio-dialog.glade:681
 msgid "Ignored"
 msgstr "Ignorēts"
 
-#: panel-plugin/pulseaudio-dialog.glade:672
+#: panel-plugin/pulseaudio-dialog.glade:701
 msgid "Clear Known Items"
 msgstr "Notīrīt zināmos vienumus"
 
-#: panel-plugin/pulseaudio-dialog.glade:694
+#: panel-plugin/pulseaudio-dialog.glade:723
 msgid "Please restart the players to make them visible again."
 msgstr "Lūdzu, pārstartējiet atskaņotājus, lai tie atkal būtu redzami."
 
-#: panel-plugin/pulseaudio-dialog.glade:717
+#: panel-plugin/pulseaudio-dialog.glade:746
 msgid "Known Media Players"
 msgstr "Zināmie multivides atskaņotāji"
 
-#: panel-plugin/pulseaudio-dialog.glade:739
+#: panel-plugin/pulseaudio-dialog.glade:768
 msgid "Media Players"
 msgstr "Multivides atskaņotāji"
 
-#: panel-plugin/pulseaudio-dialog.c:130 panel-plugin/pulseaudio-menu.c:266
+#: panel-plugin/pulseaudio-dialog.c:130 panel-plugin/pulseaudio-menu.c:282
 #, c-format
 msgid ""
 "<big><b>Failed to execute command \"%s\".</b></big>\n"
@@ -174,46 +186,46 @@ msgid ""
 "%s"
 msgstr "<big><b>Neizdevās izpildīt komandu „%s”.</b></big>\n\n%s"
 
-#: panel-plugin/pulseaudio-dialog.c:133 panel-plugin/pulseaudio-menu.c:269
+#: panel-plugin/pulseaudio-dialog.c:133 panel-plugin/pulseaudio-menu.c:285
 msgid "Error"
 msgstr "Kļūda"
 
-#: panel-plugin/pulseaudio-button.c:333 panel-plugin/pulseaudio-notify.c:176
+#: panel-plugin/pulseaudio-button.c:353 panel-plugin/pulseaudio-notify.c:176
 msgid "Not connected to the PulseAudio server"
 msgstr "Nav savienojuma ar PulseAudio serveri"
 
-#: panel-plugin/pulseaudio-button.c:351
+#: panel-plugin/pulseaudio-button.c:371
 #, c-format
 msgid ""
 "<b>Volume %d%% (muted)</b>\n"
 "<small>%s</small>"
 msgstr "<b>Skaļums %d%% (izslēgts)</b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-button.c:353
+#: panel-plugin/pulseaudio-button.c:373
 #, c-format
 msgid ""
 "<b>Volume %d%%</b>\n"
 "<small>%s</small>"
 msgstr "<b>Skaļums %d%%</b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-menu.c:474
+#: panel-plugin/pulseaudio-menu.c:490
 msgid "Port"
 msgstr "Ports"
 
-#: panel-plugin/pulseaudio-menu.c:574
+#: panel-plugin/pulseaudio-menu.c:590
 msgid "Output"
 msgstr "Izvade"
 
-#: panel-plugin/pulseaudio-menu.c:618
+#: panel-plugin/pulseaudio-menu.c:634
 msgid "Input"
 msgstr "Ievade"
 
-#: panel-plugin/pulseaudio-menu.c:720
+#: panel-plugin/pulseaudio-menu.c:736
 msgid "Choose Playlist"
 msgstr "Izvēlieties atskaņošanas sarakstu"
 
 #. Audio mixers
-#: panel-plugin/pulseaudio-menu.c:755
+#: panel-plugin/pulseaudio-menu.c:771
 msgid "_Audio mixer..."
 msgstr "_Audio jaucējs..."
 
