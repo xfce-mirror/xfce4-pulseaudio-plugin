@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xfce Panel Plugins\n"
 "Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
-"POT-Creation-Date: 2026-12-19 12:59+0100\n"
+"POT-Creation-Date: 2026-12-24 00:59+0100\n"
 "PO-Revision-Date: 2015-10-05 20:18+0000\n"
 "Last-Translator: Priit Jõerüüt <transifex@joeruut.com>, 2020,2023-2026\n"
 "Language-Team: Estonian (http://app.transifex.com/xfce/xfce-panel-plugins/language/et/)\n"
@@ -72,101 +72,113 @@ msgid ""
 "Enables audio feedback when using multimedia keys to change the volume."
 msgstr "Multimeedianuppude kasutamisel helivaljuse muutmiseks anna sellest helisignaaliga märku."
 
-#: panel-plugin/pulseaudio-dialog.glade:185
-msgid "Always display the recording _indicator"
-msgstr "Näita alati helisalvestamise mõõd_ikut"
+#: panel-plugin/pulseaudio-dialog.glade:193
+msgid "Display the recording _indicator:"
+msgstr ""
 
-#: panel-plugin/pulseaudio-dialog.glade:208
+#: panel-plugin/pulseaudio-dialog.glade:210
+msgid "Never"
+msgstr ""
+
+#: panel-plugin/pulseaudio-dialog.glade:211
+msgid "While recording"
+msgstr ""
+
+#: panel-plugin/pulseaudio-dialog.glade:212
+msgid "Always"
+msgstr ""
+
+#: panel-plugin/pulseaudio-dialog.glade:237
 msgid "Show volume _notifications:"
 msgstr "Näita helivaljuse _teavitusi:"
 
-#: panel-plugin/pulseaudio-dialog.glade:222
+#: panel-plugin/pulseaudio-dialog.glade:251
 msgid "Mute/unmute is notified in all modes except \"None\""
 msgstr "Summutamisest või selle lõpetamisestantakse kõikides režiimides märku „Mitte ükski“"
 
-#: panel-plugin/pulseaudio-dialog.glade:248
+#: panel-plugin/pulseaudio-dialog.glade:277
 msgid "Step size used when adjusting volume with mouse wheel or hotkeys."
 msgstr "Helivaljuse muutmisel hiirerattaga või kiirklahvidega kasutatakse sellist muutmise sammu."
 
-#: panel-plugin/pulseaudio-dialog.glade:254
+#: panel-plugin/pulseaudio-dialog.glade:283
 msgid "_Volume step:"
 msgstr "Helituge_vuse samm:"
 
-#: panel-plugin/pulseaudio-dialog.glade:300
+#: panel-plugin/pulseaudio-dialog.glade:329
 msgid "M_aximum volume:"
 msgstr "M_aksimaalne helivaljus:"
 
-#: panel-plugin/pulseaudio-dialog.glade:345
+#: panel-plugin/pulseaudio-dialog.glade:374
 msgid "Behaviour"
 msgstr "Käitumine"
 
-#: panel-plugin/pulseaudio-dialog.glade:380
+#: panel-plugin/pulseaudio-dialog.glade:409
 msgid "Audio _Mixer"
 msgstr "_Mikseripult"
 
-#: panel-plugin/pulseaudio-dialog.glade:392
+#: panel-plugin/pulseaudio-dialog.glade:421
 msgid ""
 "Audio mixer command that can be executed from the context menu, e.g. "
 "\"pavucontrol\", \"unity-control-center sound\"."
 msgstr "Mikseripuldi käsk, mis käivitatakse kontekstimenüüst, näiteks „pavucontrol“ või „unity-control-center sound“."
 
-#: panel-plugin/pulseaudio-dialog.glade:405
+#: panel-plugin/pulseaudio-dialog.glade:434
 msgid "_Run Audio Mixer..."
 msgstr "_Käivita mikseripult..."
 
-#: panel-plugin/pulseaudio-dialog.glade:427
+#: panel-plugin/pulseaudio-dialog.glade:456
 msgid "Sound Settings"
 msgstr "Heliseadistused"
 
-#: panel-plugin/pulseaudio-dialog.glade:446
+#: panel-plugin/pulseaudio-dialog.glade:475
 msgid "General"
 msgstr "Üldine"
 
-#: panel-plugin/pulseaudio-dialog.glade:478
+#: panel-plugin/pulseaudio-dialog.glade:507
 msgid "Control Playback of Media Players"
 msgstr "Meediamängijate taasesituse kontroll"
 
-#: panel-plugin/pulseaudio-dialog.glade:521
+#: panel-plugin/pulseaudio-dialog.glade:550
 msgid "Enable multimedia keys for playback control"
 msgstr "Võimalda kasutada taasesituse juhtimiseks multimeedia nuppe klaviatuuril"
 
-#: panel-plugin/pulseaudio-dialog.glade:536
+#: panel-plugin/pulseaudio-dialog.glade:565
 msgid "Send multimedia keys to all players"
 msgstr "Saada multimeedianuppude sisend kõikidele meediamängijatele"
 
-#: panel-plugin/pulseaudio-dialog.glade:551
+#: panel-plugin/pulseaudio-dialog.glade:580
 msgid "Enable experimental window focus support"
 msgstr "Kasuta katselist aknafookuse tuge"
 
-#: panel-plugin/pulseaudio-dialog.glade:629
+#: panel-plugin/pulseaudio-dialog.glade:658
 msgid "Name"
 msgstr "Nimi"
 
-#: panel-plugin/pulseaudio-dialog.glade:641
+#: panel-plugin/pulseaudio-dialog.glade:670
 msgid "Persistent"
 msgstr "Püsiv"
 
-#: panel-plugin/pulseaudio-dialog.glade:652
+#: panel-plugin/pulseaudio-dialog.glade:681
 msgid "Ignored"
 msgstr "Eiratud"
 
-#: panel-plugin/pulseaudio-dialog.glade:672
+#: panel-plugin/pulseaudio-dialog.glade:701
 msgid "Clear Known Items"
 msgstr "Eemalda teadaolevad kirjed"
 
-#: panel-plugin/pulseaudio-dialog.glade:694
+#: panel-plugin/pulseaudio-dialog.glade:723
 msgid "Please restart the players to make them visible again."
 msgstr "Kui soovid teha meediamängijad jälle nähtavaks, siis käivita nad uuesti."
 
-#: panel-plugin/pulseaudio-dialog.glade:717
+#: panel-plugin/pulseaudio-dialog.glade:746
 msgid "Known Media Players"
 msgstr "Teadaolevad meediamängijad"
 
-#: panel-plugin/pulseaudio-dialog.glade:739
+#: panel-plugin/pulseaudio-dialog.glade:768
 msgid "Media Players"
 msgstr "Meediamängijad"
 
-#: panel-plugin/pulseaudio-dialog.c:130 panel-plugin/pulseaudio-menu.c:266
+#: panel-plugin/pulseaudio-dialog.c:130 panel-plugin/pulseaudio-menu.c:282
 #, c-format
 msgid ""
 "<big><b>Failed to execute command \"%s\".</b></big>\n"
@@ -174,46 +186,46 @@ msgid ""
 "%s"
 msgstr "<big><b>„%s“ käsu käivitamine ei õnnestunud.</b></big>\n\n%s"
 
-#: panel-plugin/pulseaudio-dialog.c:133 panel-plugin/pulseaudio-menu.c:269
+#: panel-plugin/pulseaudio-dialog.c:133 panel-plugin/pulseaudio-menu.c:285
 msgid "Error"
 msgstr "Viga"
 
-#: panel-plugin/pulseaudio-button.c:333 panel-plugin/pulseaudio-notify.c:176
+#: panel-plugin/pulseaudio-button.c:353 panel-plugin/pulseaudio-notify.c:176
 msgid "Not connected to the PulseAudio server"
 msgstr "Pole ühendatud PulseAudio serveriga"
 
-#: panel-plugin/pulseaudio-button.c:351
+#: panel-plugin/pulseaudio-button.c:371
 #, c-format
 msgid ""
 "<b>Volume %d%% (muted)</b>\n"
 "<small>%s</small>"
 msgstr "<b>Helivaljus %d%% (summutatud)</b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-button.c:353
+#: panel-plugin/pulseaudio-button.c:373
 #, c-format
 msgid ""
 "<b>Volume %d%%</b>\n"
 "<small>%s</small>"
 msgstr "<b>Helivaljus %d%%</b>\n<small>%s</small>"
 
-#: panel-plugin/pulseaudio-menu.c:474
+#: panel-plugin/pulseaudio-menu.c:490
 msgid "Port"
 msgstr "Port"
 
-#: panel-plugin/pulseaudio-menu.c:574
+#: panel-plugin/pulseaudio-menu.c:590
 msgid "Output"
 msgstr "Väljund"
 
-#: panel-plugin/pulseaudio-menu.c:618
+#: panel-plugin/pulseaudio-menu.c:634
 msgid "Input"
 msgstr "Sisend"
 
-#: panel-plugin/pulseaudio-menu.c:720
+#: panel-plugin/pulseaudio-menu.c:736
 msgid "Choose Playlist"
 msgstr "Vali esitusloend"
 
 #. Audio mixers
-#: panel-plugin/pulseaudio-menu.c:755
+#: panel-plugin/pulseaudio-menu.c:771
 msgid "_Audio mixer..."
 msgstr "_Mikseripult..."
 
