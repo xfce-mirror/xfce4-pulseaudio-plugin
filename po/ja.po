@@ -76,19 +76,19 @@ msgstr "マルチメディアキーを使用してボリュームを変更する
 
 #: panel-plugin/pulseaudio-dialog.glade:193
 msgid "Display the recording _indicator:"
-msgstr ""
+msgstr "録画インジケーターの表示(_I):"
 
 #: panel-plugin/pulseaudio-dialog.glade:210
 msgid "Never"
-msgstr ""
+msgstr "しない"
 
 #: panel-plugin/pulseaudio-dialog.glade:211
 msgid "While recording"
-msgstr ""
+msgstr "録画中のみ"
 
 #: panel-plugin/pulseaudio-dialog.glade:212
 msgid "Always"
-msgstr ""
+msgstr "常に"
 
 #: panel-plugin/pulseaudio-dialog.glade:237
 msgid "Show volume _notifications:"
