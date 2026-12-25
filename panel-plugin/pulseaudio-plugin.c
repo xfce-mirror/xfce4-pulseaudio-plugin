@@ -53,18 +53,18 @@
 #include <gdk/gdkx.h>
 #endif
 
-#if defined (HAVE_SHORTCUTS_PORTAL) && defined (GDK_WINDOWING_WAYLAND)
-#define ENABLE_SHORTCUTS_PORTAL 1
+#if defined (HAVE_SHORTCUTS_MANAGER) && defined (GDK_WINDOWING_WAYLAND)
+#define ENABLE_SHORTCUTS_MANAGER 1
 #include <gdk/gdkwayland.h>
 
-#define PULSEAUDIO_PLUGIN_PORTAL_APP_ID "org.xfce.pulseaudio-plugin"
+#define PULSEAUDIO_PLUGIN_APP_ID "org.xfce.pulseaudio-plugin"
 
 /* only one plugin instance per process registers the keys, otherwise each
  * key press would be handled once per instance */
-static gboolean pulseaudio_plugin_portal_in_use = FALSE;
+static gboolean pulseaudio_plugin_shortcuts_in_use = FALSE;
 #endif
 
-#if defined (ENABLE_KEYBINDER) || defined (ENABLE_SHORTCUTS_PORTAL)
+#if defined (ENABLE_KEYBINDER) || defined (ENABLE_SHORTCUTS_MANAGER)
 #define ENABLE_MEDIA_KEYS 1
 
 #define PULSEAUDIO_PLUGIN_RAISE_VOLUME_KEY  "XF86AudioRaiseVolume"
@@ -146,8 +146,8 @@ struct _PulseaudioPlugin
   /* mpris */
   PulseaudioMpris     *mpris;
 
-#ifdef ENABLE_SHORTCUTS_PORTAL
-  XfceShortcutsPortal *portal;
+#ifdef ENABLE_SHORTCUTS_MANAGER
+  XfceShortcutsManager *shortcuts_manager;
 #endif
 
 #ifdef HAVE_LIBCANBERRA
@@ -216,11 +216,11 @@ pulseaudio_plugin_free_data (XfcePanelPlugin *plugin)
   pulseaudio_plugin_unbind_keys (pulseaudio_plugin);
   pulseaudio_plugin_unbind_multimedia_keys (pulseaudio_plugin);
 #endif
-#ifdef ENABLE_SHORTCUTS_PORTAL
-  if (pulseaudio_plugin->portal != NULL)
+#ifdef ENABLE_SHORTCUTS_MANAGER
+  if (pulseaudio_plugin->shortcuts_manager != NULL)
     {
-      g_clear_object (&pulseaudio_plugin->portal);
-      pulseaudio_plugin_portal_in_use = FALSE;
+      g_clear_object (&pulseaudio_plugin->shortcuts_manager);
+      pulseaudio_plugin_shortcuts_in_use = FALSE;
     }
 #endif
 #ifdef HAVE_MPRIS2
@@ -610,13 +610,13 @@ pulseaudio_plugin_next_key_pressed (const char            *keystring,
 
 
 
-#ifdef ENABLE_SHORTCUTS_PORTAL
+#ifdef ENABLE_SHORTCUTS_MANAGER
 static const struct
 {
   const gchar *key;
   void (*pressed) (const char *keystring, void *user_data);
   gboolean multimedia;
-} pulseaudio_plugin_portal_keys[] = {
+} pulseaudio_plugin_shortcut_keys[] = {
   { PULSEAUDIO_PLUGIN_RAISE_VOLUME_KEY, pulseaudio_plugin_volume_key_pressed, FALSE },
   { PULSEAUDIO_PLUGIN_LOWER_VOLUME_KEY, pulseaudio_plugin_volume_key_pressed, FALSE },
   { PULSEAUDIO_PLUGIN_MUTE_KEY, pulseaudio_plugin_mute_pressed, FALSE },
@@ -630,42 +630,54 @@ static const struct
 
 
 static void
-pulseaudio_plugin_portal_activated (XfceShortcutsPortal   *portal,
-                                    const gchar           *id,
-                                    PulseaudioPlugin      *pulseaudio_plugin)
+pulseaudio_plugin_shortcut_activated (XfceShortcutsManager *manager,
+                                      const gchar          *id,
+                                      guint64               timestamp,
+                                      const gchar          *token,
+                                      PulseaudioPlugin     *pulseaudio_plugin)
 {
-  for (guint i = 0; i < G_N_ELEMENTS (pulseaudio_plugin_portal_keys); i++)
-    if (g_strcmp0 (pulseaudio_plugin_portal_keys[i].key, id) == 0)
-      pulseaudio_plugin_portal_keys[i].pressed (id, pulseaudio_plugin);
+  for (guint i = 0; i < G_N_ELEMENTS (pulseaudio_plugin_shortcut_keys); i++)
+    if (g_strcmp0 (pulseaudio_plugin_shortcut_keys[i].key, id) == 0)
+      pulseaudio_plugin_shortcut_keys[i].pressed (id, pulseaudio_plugin);
 }
 
 
 
 static void
-pulseaudio_plugin_portal_error (XfceShortcutsPortal   *portal,
-                                const GError          *error,
-                                PulseaudioPlugin      *pulseaudio_plugin)
+pulseaudio_plugin_shortcut_error (XfceShortcutsManager *manager,
+                                  const gchar          *id,
+                                  const GError         *error,
+                                  PulseaudioPlugin     *pulseaudio_plugin)
 {
-  g_warning ("Volume and media keys are not available: %s", error->message);
+  g_warning ("Failed to register shortcut key %s: %s", id, error->message);
 }
 
 
 
 static void
-pulseaudio_plugin_portal_update_keys (PulseaudioPlugin *pulseaudio_plugin)
+pulseaudio_plugin_shortcut_update_keys (PulseaudioPlugin *pulseaudio_plugin)
 {
-  gboolean     volume_keys = pulseaudio_config_get_enable_keyboard_shortcuts (pulseaudio_plugin->config);
-  gboolean     multimedia_keys = pulseaudio_config_get_enable_multimedia_keys (pulseaudio_plugin->config);
-  const gchar *keys[G_N_ELEMENTS (pulseaudio_plugin_portal_keys) + 1];
-  guint        n_keys = 0;
+  for (guint i = 0; i < G_N_ELEMENTS (pulseaudio_plugin_shortcut_keys); i++)
+    {
+      GError *error = NULL;
+      gboolean add_shortcut = pulseaudio_plugin_shortcut_keys[i].multimedia
+                              ? pulseaudio_config_get_enable_multimedia_keys (pulseaudio_plugin->config)
+                              : pulseaudio_config_get_enable_keyboard_shortcuts (pulseaudio_plugin->config);
+      if (add_shortcut
+          && !xfce_shortcuts_manager_add_shortcut (pulseaudio_plugin->shortcuts_manager,
+                                                   NULL,
+                                                   pulseaudio_plugin_shortcut_keys[i].key,
+                                                   pulseaudio_plugin_shortcut_keys[i].key,
+                                                   pulseaudio_plugin_shortcut_keys[i].key,
+                                                   FALSE,
+                                                   &error))
+        {
+          g_warning ("Failed to add shortcut key %s: %s", pulseaudio_plugin_shortcut_keys[i].key, error->message);
+          g_error_free (error);
+        }
+    }
 
-  for (guint i = 0; i < G_N_ELEMENTS (pulseaudio_plugin_portal_keys); i++)
-    if (pulseaudio_plugin_portal_keys[i].multimedia ? multimedia_keys : volume_keys)
-      keys[n_keys++] = pulseaudio_plugin_portal_keys[i].key;
-  keys[n_keys] = NULL;
-
-  /* each key is both the shortcut ID and its preferred trigger */
-  xfce_shortcuts_portal_set_shortcuts (pulseaudio_plugin->portal, keys, keys);
+  xfce_shortcuts_manager_commit (pulseaudio_plugin->shortcuts_manager, NULL);
 }
 #endif
 
@@ -723,18 +735,27 @@ pulseaudio_plugin_construct (XfcePanelPlugin *plugin)
       pulseaudio_plugin_bind_multimedia_keys_cb (pulseaudio_plugin, NULL);
     }
 #endif
-#ifdef ENABLE_SHORTCUTS_PORTAL
-  if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()) && !pulseaudio_plugin_portal_in_use)
+#ifdef ENABLE_SHORTCUTS_MANAGER
+  if (GDK_IS_WAYLAND_DISPLAY (gdk_display_get_default ()) && !pulseaudio_plugin_shortcuts_in_use)
     {
-      pulseaudio_plugin_portal_in_use = TRUE;
-      pulseaudio_plugin->portal = xfce_shortcuts_portal_new (PULSEAUDIO_PLUGIN_PORTAL_APP_ID);
-      g_signal_connect (pulseaudio_plugin->portal, "activated", G_CALLBACK (pulseaudio_plugin_portal_activated), pulseaudio_plugin);
-      g_signal_connect (pulseaudio_plugin->portal, "error", G_CALLBACK (pulseaudio_plugin_portal_error), pulseaudio_plugin);
-      g_signal_connect_object (G_OBJECT (pulseaudio_plugin->config), "notify::enable-keyboard-shortcuts",
-                               G_CALLBACK (pulseaudio_plugin_portal_update_keys), pulseaudio_plugin, G_CONNECT_SWAPPED);
-      g_signal_connect_object (G_OBJECT (pulseaudio_plugin->config), "notify::enable-multimedia-keys",
-                               G_CALLBACK (pulseaudio_plugin_portal_update_keys), pulseaudio_plugin, G_CONNECT_SWAPPED);
-      pulseaudio_plugin_portal_update_keys (pulseaudio_plugin);
+      GError *error = NULL;
+      pulseaudio_plugin->shortcuts_manager = xfce_shortcuts_manager_new (PULSEAUDIO_PLUGIN_APP_ID, &error);
+      if (pulseaudio_plugin->shortcuts_manager == NULL)
+        {
+          g_warning ("Failed to create the shortcuts manager: %s", error->message);
+          g_error_free (error);
+        }
+      else
+        {
+          pulseaudio_plugin_shortcuts_in_use = TRUE;
+          g_signal_connect (pulseaudio_plugin->shortcuts_manager, "activated", G_CALLBACK (pulseaudio_plugin_shortcut_activated), pulseaudio_plugin);
+          g_signal_connect (pulseaudio_plugin->shortcuts_manager, "error", G_CALLBACK (pulseaudio_plugin_shortcut_error), pulseaudio_plugin);
+          g_signal_connect_object (G_OBJECT (pulseaudio_plugin->config), "notify::enable-keyboard-shortcuts",
+                                   G_CALLBACK (pulseaudio_plugin_shortcut_update_keys), pulseaudio_plugin, G_CONNECT_SWAPPED);
+          g_signal_connect_object (G_OBJECT (pulseaudio_plugin->config), "notify::enable-multimedia-keys",
+                                   G_CALLBACK (pulseaudio_plugin_shortcut_update_keys), pulseaudio_plugin, G_CONNECT_SWAPPED);
+          pulseaudio_plugin_shortcut_update_keys (pulseaudio_plugin);
+        }
     }
 #endif
 
