@@ -61,7 +61,7 @@ msgid ""
 "Enables volume control using multimedia keys. Make sure no other application"
 " that listens to these keys (e.g. xfce4-volumed) is running in the "
 "background."
-msgstr "Võimaldab helivaljust juhtida multimeedia nuppudega. Palun kontrolli, et taustal ei tööta ühtegi teist samu nuppe haldavat rakendust (näiteks xfce4-volumed)."
+msgstr "Võimaldab helivaljust juhtida multimeediuminuppudega. Palun kontrolli, et taustal ei tööta ühtegi teist samu nuppe haldavat rakendust (näiteks xfce4-volumed)."
 
 #: panel-plugin/pulseaudio-dialog.glade:168
 msgid "Play system _sound when volume changes"
@@ -70,23 +70,23 @@ msgstr "Helivaljuse muutumisel anna _süsteemse heligateavitusega sellest märku
 #: panel-plugin/pulseaudio-dialog.glade:172
 msgid ""
 "Enables audio feedback when using multimedia keys to change the volume."
-msgstr "Multimeedianuppude kasutamisel helivaljuse muutmiseks anna sellest helisignaaliga märku."
+msgstr "Multimeediuminuppude kasutamisel helivaljuse muutmiseks anna sellest helisignaaliga märku."
 
 #: panel-plugin/pulseaudio-dialog.glade:193
 msgid "Display the recording _indicator:"
-msgstr ""
+msgstr "Näita hel_isalvestamise tunnust:"
 
 #: panel-plugin/pulseaudio-dialog.glade:210
 msgid "Never"
-msgstr ""
+msgstr "Mitte kunagi"
 
 #: panel-plugin/pulseaudio-dialog.glade:211
 msgid "While recording"
-msgstr ""
+msgstr "Salvestamise ajal"
 
 #: panel-plugin/pulseaudio-dialog.glade:212
 msgid "Always"
-msgstr ""
+msgstr "Alati"
 
 #: panel-plugin/pulseaudio-dialog.glade:237
 msgid "Show volume _notifications:"
@@ -102,7 +102,7 @@ msgstr "Helivaljuse muutmisel hiirerattaga või kiirklahvidega kasutatakse selli
 
 #: panel-plugin/pulseaudio-dialog.glade:283
 msgid "_Volume step:"
-msgstr "Helituge_vuse samm:"
+msgstr "Heli_valjuse samm:"
 
 #: panel-plugin/pulseaudio-dialog.glade:329
 msgid "M_aximum volume:"
