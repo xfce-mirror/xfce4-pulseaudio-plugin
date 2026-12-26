@@ -32,7 +32,7 @@ msgstr "Prilagodi glasnost PulseAudio zvočnega sistema"
 
 #: panel-plugin/org.xfce.pulseaudio-plugin.desktop.in:5
 msgid "Volume and media keys of the PulseAudio panel plugin"
-msgstr ""
+msgstr "Tipke za glasnost in upravljanje predvajanja PulseAudio vtičnika za pano"
 
 #: panel-plugin/pulseaudio-dialog.glade:51
 msgid "None"
@@ -76,23 +76,23 @@ msgstr "Vklopi zvočni učinek pri spreminjanju glasnosti z multimedijskimi tipk
 
 #: panel-plugin/pulseaudio-dialog.glade:193
 msgid "Display the recording _indicator:"
-msgstr ""
+msgstr "Prikaži _indikator snemanja:"
 
 #: panel-plugin/pulseaudio-dialog.glade:210
 msgid "Never"
-msgstr ""
+msgstr "Nikoli"
 
 #: panel-plugin/pulseaudio-dialog.glade:211
 msgid "While recording"
-msgstr ""
+msgstr "Med snemanjem"
 
 #: panel-plugin/pulseaudio-dialog.glade:212
 msgid "Always"
-msgstr ""
+msgstr "Vedno"
 
 #: panel-plugin/pulseaudio-dialog.glade:237
 msgid "Show volume _notifications:"
-msgstr "Prikaži _obvestila o glasnosti"
+msgstr "Prikaži _obvestila o glasnosti:"
 
 #: panel-plugin/pulseaudio-dialog.glade:251
 msgid "Mute/unmute is notified in all modes except \"None\""
@@ -166,7 +166,7 @@ msgstr "Prezrto"
 
 #: panel-plugin/pulseaudio-dialog.glade:701
 msgid "Clear Known Items"
-msgstr "Počiti znane predmete"
+msgstr "Počisti znane predmete"
 
 #: panel-plugin/pulseaudio-dialog.glade:723
 msgid "Please restart the players to make them visible again."
