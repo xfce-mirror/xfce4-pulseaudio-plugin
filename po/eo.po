@@ -1,0 +1,247 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Xfce
+# This file is distributed under the same license as the xfce-panel-plugins.xfce4-pulseaudio-plugin package.
+# 
+# Translators:
+# Iris Ilexiris <iris.ilexiris@gmail.com>, 2017
+# Robin van der Vliet <info@robinvandervliet.com>, 2016
+# Robin van der Vliet <info@robinvandervliet.com>, 2016
+msgid ""
+msgstr ""
+"Project-Id-Version: Xfce Panel Plugins\n"
+"Report-Msgid-Bugs-To: https://gitlab.xfce.org/\n"
+"POT-Creation-Date: 2026-12-24 00:59+0100\n"
+"PO-Revision-Date: 2015-10-05 20:18+0000\n"
+"Last-Translator: Robin van der Vliet <info@robinvandervliet.com>, 2016\n"
+"Language-Team: Esperanto (http://app.transifex.com/xfce/xfce-panel-plugins/language/eo/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: eo\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: panel-plugin/pulseaudio.desktop.in.in:5
+#: panel-plugin/org.xfce.pulseaudio-plugin.desktop.in:4
+msgid "PulseAudio Plugin"
+msgstr "PulseAudio-kromaĵo"
+
+#: panel-plugin/pulseaudio.desktop.in.in:6
+#: panel-plugin/pulseaudio-plugin.c:303
+msgid "Adjust the audio volume of the PulseAudio sound system"
+msgstr "Ĝustigi la laŭtecon de la sonsistemo PulseAudio"
+
+#: panel-plugin/org.xfce.pulseaudio-plugin.desktop.in:5
+msgid "Volume and media keys of the PulseAudio panel plugin"
+msgstr "Laŭtecaj kaj aŭdvidaj klavoj de la panela PulseAudio-kromprogramo"
+
+#: panel-plugin/pulseaudio-dialog.glade:51
+msgid "None"
+msgstr "Nenio"
+
+#: panel-plugin/pulseaudio-dialog.glade:54
+msgid "All"
+msgstr "Ĉiuj"
+
+#: panel-plugin/pulseaudio-dialog.glade:57
+msgid "Output only"
+msgstr "Nur eligo"
+
+#: panel-plugin/pulseaudio-dialog.glade:60
+msgid "Input only"
+msgstr "Nur enigo"
+
+#: panel-plugin/pulseaudio-dialog.glade:66
+msgid "PulseAudio Panel Plugin"
+msgstr "Panela kromprogramo de PulseAudio"
+
+#: panel-plugin/pulseaudio-dialog.glade:151
+msgid "Enable keyboard _shortcuts for volume control"
+msgstr "Ŝalti _fulmoklavojn por regi laŭtecon"
+
+#: panel-plugin/pulseaudio-dialog.glade:155
+msgid ""
+"Enables volume control using multimedia keys. Make sure no other application"
+" that listens to these keys (e.g. xfce4-volumed) is running in the "
+"background."
+msgstr "Ebligas regi la laŭtecon per aŭdvidaj klavoj. Certigu, ke neniu alia aplikaĵo, kiu aŭskultas ĉi tiujn klavojn (ekz. xfce4-volumed), rulas en la fono."
+
+#: panel-plugin/pulseaudio-dialog.glade:168
+msgid "Play system _sound when volume changes"
+msgstr "Ludi sisteman _sonon, kiam laŭteco ŝanĝiĝas"
+
+#: panel-plugin/pulseaudio-dialog.glade:172
+msgid ""
+"Enables audio feedback when using multimedia keys to change the volume."
+msgstr "Ŝaltas aŭdeblan respondon, kiam oni uzas aŭdvidajn klavojn por ŝanĝi la laŭtecon."
+
+#: panel-plugin/pulseaudio-dialog.glade:193
+msgid "Display the recording _indicator:"
+msgstr "Montri la _indikilon de registrado:"
+
+#: panel-plugin/pulseaudio-dialog.glade:210
+msgid "Never"
+msgstr "Neniam"
+
+#: panel-plugin/pulseaudio-dialog.glade:211
+msgid "While recording"
+msgstr "Dum registrado"
+
+#: panel-plugin/pulseaudio-dialog.glade:212
+msgid "Always"
+msgstr "Ĉiam"
+
+#: panel-plugin/pulseaudio-dialog.glade:237
+msgid "Show volume _notifications:"
+msgstr "Montri _sciigojn pri laŭteco:"
+
+#: panel-plugin/pulseaudio-dialog.glade:251
+msgid "Mute/unmute is notified in all modes except \"None\""
+msgstr "Silentigo/malsilentigo estas sciigata en ĉiuj reĝimoj krom \"Nenia\""
+
+#: panel-plugin/pulseaudio-dialog.glade:277
+msgid "Step size used when adjusting volume with mouse wheel or hotkeys."
+msgstr "Paŝo uzata por ĝustigi la laŭtecon per musrado aŭ fulmoklavoj."
+
+#: panel-plugin/pulseaudio-dialog.glade:283
+msgid "_Volume step:"
+msgstr "_Paŝo de laŭteco:"
+
+#: panel-plugin/pulseaudio-dialog.glade:329
+msgid "M_aximum volume:"
+msgstr "M_aksimuma laŭteco:"
+
+#: panel-plugin/pulseaudio-dialog.glade:374
+msgid "Behaviour"
+msgstr "Konduto"
+
+#: panel-plugin/pulseaudio-dialog.glade:409
+msgid "Audio _Mixer"
+msgstr "Son_miksilo"
+
+#: panel-plugin/pulseaudio-dialog.glade:421
+msgid ""
+"Audio mixer command that can be executed from the context menu, e.g. "
+"\"pavucontrol\", \"unity-control-center sound\"."
+msgstr "Komando de sonmiksilo lanĉebla el la kunteksta menuo, ekz. \"pavucontrol\", \"unity-control-center sound\"."
+
+#: panel-plugin/pulseaudio-dialog.glade:434
+msgid "_Run Audio Mixer..."
+msgstr "_Lanĉi sonmiksilon..."
+
+#: panel-plugin/pulseaudio-dialog.glade:456
+msgid "Sound Settings"
+msgstr "Agordoj de sono"
+
+#: panel-plugin/pulseaudio-dialog.glade:475
+msgid "General"
+msgstr "Ĝenerala"
+
+#: panel-plugin/pulseaudio-dialog.glade:507
+msgid "Control Playback of Media Players"
+msgstr "Regi ludadon de aŭdvidaĵludiloj"
+
+#: panel-plugin/pulseaudio-dialog.glade:550
+msgid "Enable multimedia keys for playback control"
+msgstr "Ŝalti aŭdvidajn klavojn por regi ludadon"
+
+#: panel-plugin/pulseaudio-dialog.glade:565
+msgid "Send multimedia keys to all players"
+msgstr "Sendi aŭdvidajn klavojn al ĉiuj ludiloj"
+
+#: panel-plugin/pulseaudio-dialog.glade:580
+msgid "Enable experimental window focus support"
+msgstr "Ŝalti eksperimentan subtenon de fenestra fokuso"
+
+#: panel-plugin/pulseaudio-dialog.glade:658
+msgid "Name"
+msgstr "Nomo"
+
+#: panel-plugin/pulseaudio-dialog.glade:670
+msgid "Persistent"
+msgstr "Konstanta"
+
+#: panel-plugin/pulseaudio-dialog.glade:681
+msgid "Ignored"
+msgstr "Ignorata"
+
+#: panel-plugin/pulseaudio-dialog.glade:701
+msgid "Clear Known Items"
+msgstr "Viŝi konatajn erojn"
+
+#: panel-plugin/pulseaudio-dialog.glade:723
+msgid "Please restart the players to make them visible again."
+msgstr "Bonvolu restartigi la ludilojn por denove videbligi ilin."
+
+#: panel-plugin/pulseaudio-dialog.glade:746
+msgid "Known Media Players"
+msgstr "Konataj aŭdvidaĵludiloj"
+
+#: panel-plugin/pulseaudio-dialog.glade:768
+msgid "Media Players"
+msgstr "Aŭdvidaĵludiloj"
+
+#: panel-plugin/pulseaudio-dialog.c:130 panel-plugin/pulseaudio-menu.c:282
+#, c-format
+msgid ""
+"<big><b>Failed to execute command \"%s\".</b></big>\n"
+"\n"
+"%s"
+msgstr "<big><b>Malsukcesis plenumi la komandon \"%s\".</b></big>\n\n%s"
+
+#: panel-plugin/pulseaudio-dialog.c:133 panel-plugin/pulseaudio-menu.c:285
+msgid "Error"
+msgstr "Eraro"
+
+#: panel-plugin/pulseaudio-button.c:353 panel-plugin/pulseaudio-notify.c:176
+msgid "Not connected to the PulseAudio server"
+msgstr "Ne konektita al la PulseAudio-servilo"
+
+#: panel-plugin/pulseaudio-button.c:371
+#, c-format
+msgid ""
+"<b>Volume %d%% (muted)</b>\n"
+"<small>%s</small>"
+msgstr "<b>Laŭteco %d%% (silentigita)</b>\n<small>%s</small>"
+
+#: panel-plugin/pulseaudio-button.c:373
+#, c-format
+msgid ""
+"<b>Volume %d%%</b>\n"
+"<small>%s</small>"
+msgstr "<b>Laŭteco %d%%</b>\n<small>%s</small>"
+
+#: panel-plugin/pulseaudio-menu.c:490
+msgid "Port"
+msgstr "Pordo"
+
+#: panel-plugin/pulseaudio-menu.c:590
+msgid "Output"
+msgstr "Eligo"
+
+#: panel-plugin/pulseaudio-menu.c:634
+msgid "Input"
+msgstr "Enigo"
+
+#: panel-plugin/pulseaudio-menu.c:736
+msgid "Choose Playlist"
+msgstr "Elekti ludliston"
+
+#. Audio mixers
+#: panel-plugin/pulseaudio-menu.c:771
+msgid "_Audio mixer..."
+msgstr "_Sonmiksilo..."
+
+#: panel-plugin/pulseaudio-notify.c:179
+#, c-format
+msgid "Volume %d%c (muted)"
+msgstr "Laŭteco %d%c (silentigita)"
+
+#: panel-plugin/pulseaudio-notify.c:181
+#, c-format
+msgid "Volume %d%c"
+msgstr "Laŭteco %d%c"
+
+#: panel-plugin/mprismenuitem.c:381 panel-plugin/mprismenuitem.c:454
+#: panel-plugin/mprismenuitem.c:809
+msgid "Not currently playing"
+msgstr "Nun nenio estas ludata"
