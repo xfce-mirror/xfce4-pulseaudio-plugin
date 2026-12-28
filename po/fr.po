@@ -79,19 +79,19 @@ msgstr "Activer le retour l’audio lors de l’utilisation des clés multimédi
 
 #: panel-plugin/pulseaudio-dialog.glade:193
 msgid "Display the recording _indicator:"
-msgstr ""
+msgstr "Afficher l’_indicateur d’enregistrement :"
 
 #: panel-plugin/pulseaudio-dialog.glade:210
 msgid "Never"
-msgstr ""
+msgstr "Jamais"
 
 #: panel-plugin/pulseaudio-dialog.glade:211
 msgid "While recording"
-msgstr ""
+msgstr "Pendant l'enregistrement"
 
 #: panel-plugin/pulseaudio-dialog.glade:212
 msgid "Always"
-msgstr ""
+msgstr "Toujours"
 
 #: panel-plugin/pulseaudio-dialog.glade:237
 msgid "Show volume _notifications:"
