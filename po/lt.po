@@ -75,19 +75,19 @@ msgstr "Įjungia garso atsaką, kai garsio keitimui naudojami multimedijos klavi
 
 #: panel-plugin/pulseaudio-dialog.glade:193
 msgid "Display the recording _indicator:"
-msgstr ""
+msgstr "Rodyti įrašymo _indikatorių:"
 
 #: panel-plugin/pulseaudio-dialog.glade:210
 msgid "Never"
-msgstr ""
+msgstr "Niekada"
 
 #: panel-plugin/pulseaudio-dialog.glade:211
 msgid "While recording"
-msgstr ""
+msgstr "Įrašant"
 
 #: panel-plugin/pulseaudio-dialog.glade:212
 msgid "Always"
-msgstr ""
+msgstr "Visada"
 
 #: panel-plugin/pulseaudio-dialog.glade:237
 msgid "Show volume _notifications:"
