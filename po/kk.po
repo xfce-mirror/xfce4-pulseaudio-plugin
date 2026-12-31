@@ -30,7 +30,7 @@ msgstr "PulseAudio дыбыс жүйесінің дыбыс деңгейін р�
 
 #: panel-plugin/org.xfce.pulseaudio-plugin.desktop.in:5
 msgid "Volume and media keys of the PulseAudio panel plugin"
-msgstr ""
+msgstr "PulseAudio панель плагинінің дыбыс деңгейін реттеу және медианы басқару пернелері"
 
 #: panel-plugin/pulseaudio-dialog.glade:51
 msgid "None"
@@ -74,19 +74,19 @@ msgstr "Мультимедиа пернелерімен дыбыс деңгей�
 
 #: panel-plugin/pulseaudio-dialog.glade:193
 msgid "Display the recording _indicator:"
-msgstr ""
+msgstr "Жазу _индикаторын көрсету:"
 
 #: panel-plugin/pulseaudio-dialog.glade:210
 msgid "Never"
-msgstr ""
+msgstr "Ешқашан"
 
 #: panel-plugin/pulseaudio-dialog.glade:211
 msgid "While recording"
-msgstr ""
+msgstr "Жазу кезінде"
 
 #: panel-plugin/pulseaudio-dialog.glade:212
 msgid "Always"
-msgstr ""
+msgstr "Әрқашан"
 
 #: panel-plugin/pulseaudio-dialog.glade:237
 msgid "Show volume _notifications:"
